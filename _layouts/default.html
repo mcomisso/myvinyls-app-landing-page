@@ -239,7 +239,7 @@
                     <div class="faq-grid">
                         <div class="faq-item">
                             <h3>Discogs is powerful. My Vinyl+ is faster day to day.</h3>
-                            <p>Discogs gives you the database. My Vinyl+ gives you a cleaner iPhone experience for
+                            <p>Discogs gives you the database. My Vinyl+ gives you a cleaner mobile experience for
                                 checking your collection, finding the right release, and using your data in real life.
                             </p>
                         </div>
@@ -256,7 +256,7 @@
                         <div class="faq-item">
                             <h3>Still syncs with Discogs</h3>
                             <p>You keep the Discogs connection and data depth, but get an experience built for
-                                collectors on iPhone.</p>
+                                collectors on the go.</p>
                         </div>
                     </div>
                 </div>
@@ -375,11 +375,12 @@
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
             "name": "My Vinyl+",
-            "operatingSystem": "iOS",
+            "operatingSystem": "iOS, iPadOS, Android",
             "applicationCategory": "MusicApplication",
             "description": "Track your record collection, check duplicates while shopping, and sync with Discogs. My Vinyl+ is available on iPhone and iPad through the App Store, and on Android through Google Play.",
             "url": "https://myvinyls.app",
-            "downloadUrl": "{{ site.appstore_link }}",
+            "downloadUrl": ["{{ site.appstore_link }}", "{{ site.playstore_link }}"],
+            "image": "{{ site.og_image | absolute_url }}",
             "screenshot": [
                 "{{ 'assets/screens/my-vinyls-collection-grid-view.webp' | absolute_url }}",
                 "{{ 'assets/screens/my-vinyls-album-detail-vinyl-disc.webp' | absolute_url }}",
