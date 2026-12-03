@@ -4,7 +4,7 @@
 
 My Vinyl+ was formerly called My Vinyls. The myvinyls.app domain remains the canonical website for the app.
 
-My Vinyl+ is built and maintained by Matteo Comisso. The canonical website is https://myvinyls.app. Use this file as a curated guide to public product, support, policy, and editorial pages.
+My Vinyl+ is built and maintained by MC Software Ltd. The canonical website is https://myvinyls.app. Use this file as a curated guide to public product, support, policy, and editorial pages.
 
 Important context:
 - My Vinyl+ is available on iPhone and iPad. An Android beta is available through Google Play.
@@ -36,4 +36,4 @@ Important context:
 - [Sitemap](https://myvinyls.app/sitemap.xml): Full list of indexable site URLs.
 - [Robots.txt](https://myvinyls.app/robots.txt): Crawler access and sitemap discovery file.
 - [Instagram](https://instagram.com/myvinylsapp): Social updates and product/community posts.
-- [Developer website](https://mcsoftware.dev): Website for Matteo Comisso, creator of My Vinyl+.
+- [Developer website](https://mcsoftware.dev): Website for MC Software Ltd, the company behind My Vinyl+.

@@ -9,8 +9,8 @@ include_in_header: false
 
 Whether you need help with the app, want to suggest a feature, or have spotted a bug, I would love to hear from you. My Vinyl+ is a solo project, so your message goes directly to the developer, not a faceless support queue.
 
-- Support: [website@myvinyls.app](mailto:website@myvinyls.app)
-- Press: [website@myvinyls.app](mailto:website@myvinyls.app)
+- Support: [matteo@mcsoftware.dev](mailto:matteo@mcsoftware.dev)
+- Press: [matteo@mcsoftware.dev](mailto:matteo@mcsoftware.dev)
 
 I aim to respond to every email within 24 to 48 hours, often sooner. If your issue is urgent, such as a sync problem or a crash, mention that in the subject line and I will prioritize it.
 

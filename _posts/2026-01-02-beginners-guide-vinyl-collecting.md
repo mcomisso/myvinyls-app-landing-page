@@ -112,4 +112,4 @@ Happy collecting. Your first great find is waiting out there somewhere.
 
 ---
 
-*Got questions about getting started? Drop a line at [website@myvinyls.app](mailto:website@myvinyls.app) or find us on [Instagram](https://instagram.com/myvinylsapp)—we love hearing from fellow collectors.*
+*Got questions about getting started? Drop a line at [matteo@mcsoftware.dev](mailto:matteo@mcsoftware.dev) or find us on [Instagram](https://instagram.com/myvinylsapp)—we love hearing from fellow collectors.*

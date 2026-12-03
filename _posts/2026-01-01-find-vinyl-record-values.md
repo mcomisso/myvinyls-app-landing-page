@@ -82,4 +82,4 @@ The monetary stuff is just a bonus.
 
 ---
 
-*Curious about a record's value or have questions about the app? We're at [website@myvinyls.app](mailto:website@myvinyls.app).*
+*Curious about a record's value or have questions about the app? We're at [matteo@mcsoftware.dev](mailto:matteo@mcsoftware.dev).*

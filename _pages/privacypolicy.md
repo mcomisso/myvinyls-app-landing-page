@@ -17,7 +17,7 @@ make a request without reinstalling the app. The page explains how to contact
 us, what we need to verify, and how My Vinyl+ data differs from your Discogs
 account and store subscriptions.
 
-Matteo Comisso develops My Vinyl+, which has free and paid features. This policy describes how the app and website handle information, the services they use, and how to contact us about your data.
+My Vinyl+ is developed and operated by MC Software Ltd ("MC Software", "we", "us" or "our"). MC Software Ltd is the controller of the personal information described in this policy. My Vinyl+ has free and paid features. This policy describes how the app and website handle information, the services they use, and how to contact us about your data.
 
 The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which are available on this website unless otherwise defined in this Privacy Policy.
 
@@ -34,7 +34,7 @@ The app uses the following services where configured for your app version:
 
 On Android, the analytics setting controls custom app analytics events. Automatic Firebase Analytics and Crashlytics collection can still occur in release versions; that setting does not disable every diagnostic or operational service.
 
-The Android waitlist is closed and this website no longer collects email addresses for it. If you previously joined, you can ask me to remove your waitlist information at any time by contacting me.
+The Android waitlist is closed and this website no longer collects email addresses for it. If you previously joined, you can ask us to remove your waitlist information at any time by contacting us.
 
 ## Log Data
 
@@ -56,7 +56,7 @@ The backend is configured to run cleanup hourly, removing these request records 
 
 Public Release pages use validated external links and a no-referrer policy. They request that crawlers do not index or archive their content. These controls cannot guarantee that every third party will comply.
 
-If a Public Release page offers a Report This Page link, you can submit a report without signing in. Reports contain your explanation and optional contact email, so avoid including unnecessary personal information. Submissions are stored for manual review; submitting a report does not automatically remove a page. If the form is unavailable, contact [website@myvinyls.app](mailto:website@myvinyls.app).
+If a Public Release page offers a Report This Page link, you can submit a report without signing in. Reports contain your explanation and optional contact email, so avoid including unnecessary personal information. Submissions are stored for manual review; submitting a report does not automatically remove a page. If the form is unavailable, contact [matteo@mcsoftware.dev](mailto:matteo@mcsoftware.dev).
 
 For closed reports, scheduled cleanup clears the contact email, source-address hash and follow-up permission after 90 days. It does not erase the explanation or review history, which currently have no automatic expiry. You can include a specific report in a [deletion request](/delete-account/).
 
@@ -68,7 +68,7 @@ Browser cookie and site-storage controls depend on your browser. Third-party sit
 
 ## Service Providers
 
-I may employ third-party companies and individuals due to the following reasons:
+We may employ third-party companies and individuals due to the following reasons:
 
 *   To facilitate our Service;
 *   To provide the Service on our behalf;
@@ -79,24 +79,24 @@ Providers process information under their applicable terms and privacy policies.
 
 ## Security
 
-I value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and I cannot guarantee its absolute security.
+We value your trust in providing us your Personal Information, so we use commercially acceptable means to protect it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and we cannot guarantee its absolute security.
 
 ## Links to Other Sites
 
-This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by me. Therefore, I strongly advise you to review the Privacy Policy of these websites. I have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
+This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by us. Therefore, we strongly advise you to review the Privacy Policy of these websites. We have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
 
 ## Children's Privacy
 
-My Vinyl+ is not directed at children under 13. If you believe a child has provided personal information, contact [website@myvinyls.app](mailto:website@myvinyls.app) so we can investigate, identify the relevant records and handle the necessary deletion steps. Deletion can involve more than one service and is not an immediate automatic operation.
+My Vinyl+ is not directed at children under 13. If you believe a child has provided personal information, contact [matteo@mcsoftware.dev](mailto:matteo@mcsoftware.dev) so we can investigate, identify the relevant records and handle the necessary deletion steps. Deletion can involve more than one service and is not an immediate automatic operation.
 
 ## Changes to This Privacy Policy
 
-I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this page.
+We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page.
 
-This policy is effective as of 2026-10-20
+This policy is effective as of 2026-12-03
 
 ## Contact Us
 
-For questions about this policy or your information, contact [website@myvinyls.app](mailto:website@myvinyls.app). The [deletion request page](/delete-account/) explains what information helps us locate the relevant records.
+For questions about this policy or your information, contact MC Software Ltd at [matteo@mcsoftware.dev](mailto:matteo@mcsoftware.dev). The [deletion request page](/delete-account/) explains what information helps us locate the relevant records.
 
 This privacy policy page was created at [privacypolicytemplate.net](https://privacypolicytemplate.net) and modified/generated by [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)
