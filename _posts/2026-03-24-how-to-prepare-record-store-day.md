@@ -99,4 +99,4 @@ Record Store Day 2026 is April 18. You've got three weeks. That's more than enou
 
 ---
 
-*Questions about getting your collection organised before RSD? Drop us a line at [website@myvinyls.app](mailto:website@myvinyls.app) — we're happy to help.*
+*Questions about getting your collection organised before RSD? Drop us a line at [matteo@mcsoftware.dev](mailto:matteo@mcsoftware.dev) — we're happy to help.*

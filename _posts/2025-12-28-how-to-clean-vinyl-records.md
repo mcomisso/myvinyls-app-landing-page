@@ -94,4 +94,4 @@ Your ears deserve it.
 
 ---
 
-*Got a cleaning tip that works for you? Share it with us at [website@myvinyls.app](mailto:website@myvinyls.app).*
+*Got a cleaning tip that works for you? Share it with us at [matteo@mcsoftware.dev](mailto:matteo@mcsoftware.dev).*

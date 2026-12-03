@@ -19,15 +19,16 @@
     "fulfillment_revision": "After the fulfillment audit corrections, the Jekyll build passed again using Ruby 3.4.9 and the existing bundle. Both revised pages were checked at 1440x1000 and 390x844 in light and dark. Browser content matched the revised source; no horizontal overflow. The final iOS PostHog username disclosure was then added, rebuilt successfully and visually checked at the same desktop/mobile sizes in both themes. System appearance and the normal viewport were restored. The internal runbook remains excluded from public output."
   },
   "public_request_url": "https://myvinyls.app/delete-account/",
-  "support_address": "website@myvinyls.app",
+  "support_address": "matteo@mcsoftware.dev",
   "support_address_source": "_config.yml email_address and _pages/contact.md",
   "support_address_confirmation": {
-    "address": "website@myvinyls.app",
-    "confirmed_on": "2026-10-20",
-    "source": "Direct owner confirmation in this task",
+    "address": "matteo@mcsoftware.dev",
+    "confirmed_on": "2026-12-03",
+    "source": "Owner instruction on 2026-12-03 to route all contact and privacy requests to matteo@mcsoftware.dev, the MC Software Ltd address",
     "receives_mail": true,
     "monitored_by": "Owner",
-    "limits": "This confirmation does not verify other aliases, processor deletion permissions, request completion or retention periods."
+    "limits": "This confirmation does not verify other aliases, processor deletion permissions, request completion or retention periods.",
+    "previous_address": "website@myvinyls.app"
   },
   "scope": "My Vinyl+ account and associated personal data, or selected personal data. A request may cover more than one device or platform. Discogs accounts and store subscriptions remain separate.",
   "policy_boundaries": [

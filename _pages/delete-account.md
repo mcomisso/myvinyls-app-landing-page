@@ -9,7 +9,7 @@ include_in_header: false
 
 You can request deletion of your My Vinyl+ account and associated personal data, or ask us to remove selected data while keeping the rest. You do not need to reinstall the app to make a request.
 
-[Email a deletion request to website@myvinyls.app](mailto:website@myvinyls.app?subject=My%20Vinyl%2B%20data%20deletion%20request)
+[Email a deletion request to matteo@mcsoftware.dev](mailto:matteo@mcsoftware.dev?subject=My%20Vinyl%2B%20data%20deletion%20request)
 
 Use the subject **My Vinyl+ data deletion request**. Tell us whether you use iPhone, Android, or both, and whether you want all My Vinyl+ data deleted or only specific information. If you use Discogs with My Vinyl+, you can include your Discogs username to help us understand your request.
 
