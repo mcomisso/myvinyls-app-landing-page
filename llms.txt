@@ -36,4 +36,4 @@ Important context:
 - [Sitemap](https://myvinyls.app/sitemap.xml): Full list of indexable site URLs.
 - [Robots.txt](https://myvinyls.app/robots.txt): Crawler access and sitemap discovery file.
 - [Instagram](https://instagram.com/myvinylsapp): Social updates and product/community posts.
-- [Developer website](https://mcomisso.me): Website for Matteo Comisso, creator of My Vinyl+.
+- [Developer website](https://mcsoftware.dev): Website for Matteo Comisso, creator of My Vinyl+.
