@@ -7,7 +7,7 @@ category: music-discovery
 tags: [hadley-caliman, iapetus, spiritual-jazz, todd-cochran, album-listening, vinyl-reissues]
 author: Matteo Comisso
 reading_time: 6
-image: /assets/blog/images/2026-12-09-hadley-caliman-iapetus-listening.webp
+image: /assets/blog/images/2026-12-09-hadley-caliman-iapetus-hero.webp
 image_alt: "A black LP with a blank ochre label lies on a cream paper sleeve on a wooden table, with a keyboard in the background."
 ---
 
