@@ -97,6 +97,17 @@ class ChangelogPlatformTest(unittest.TestCase):
         self.assertRegex(ios, r'(?m)^### Version \d')
         self.assertIn('permalink: /:path/', source('_config.yml'))
 
+    def test_every_android_version_names_its_sources_in_the_release_history(self):
+        page = source('_pages/android-changelog.md')
+        versions = re.findall(r'(?m)^### Version (\S+)$', page)
+        latest = re.search(r'(?m)^latest_version: "([^"]+)"$', page)[1]
+        self.assertEqual(versions[0], latest)
+        history = source('docs/android-release-history.md')
+        evidence = history.split('## Android notes and evidence', 1)[1].split('\n## ', 1)[0]
+        sourced = re.findall(r'(?m)^- (?:`[^`]+`: )?(\d+\.\d+\.\d+)\b', evidence)
+        self.assertCountEqual(sourced, versions)
+        self.assertRegex(evidence, r'page labels ' + re.escape(latest) + r'\b')
+
     def test_platform_links_have_theme_aware_focus_and_touch_targets(self):
         styles = source('main.scss')
         nav = styles.split('.changelog-platform-nav {', 1)[1].split('.changelog-kicker {', 1)[0]
