@@ -53,7 +53,7 @@ include_in_header: false
 
 - Sell your records on Discogs without leaving the app: list a copy, manage My Listings, and browse a release's copies for sale.
 - Choose an artist's logo on their page and see it on artist and record pages and in Insights, with Platinum.
-- The scanner switches between Barcode, Bulk and Photo modes, and Photo finds a record from a picture of its cover. Bulk mode needs Platinum.
+- The scanner switches between Barcode, Bulk and Photo modes, and Photo finds a record from a picture of its cover.
 - Search the songs on every record in your collection.
 - Read and edit a copy's Discogs Notes on its record page.
 - Find your records, folders and Wantlist from your phone's search.
@@ -67,7 +67,8 @@ include_in_header: false
 - Sort your Wantlist by lowest price.
 - Scans pre-select the likely pressing, and can search from a sleeve back or label.
 - Save a bulk scan to your Collection or Wantlist, with Platinum.
-- Arrange the records in a folder your way, and undo a move, with Platinum.
+- Arrange the records in a folder your way.
+- Undo moving records to another folder, with Platinum.
 
 ---
 
