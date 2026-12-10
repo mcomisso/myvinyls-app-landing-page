@@ -34,7 +34,7 @@ include_in_header: false
 - Settings is grouped into pages: Appearance, Library, Notifications, Music, Integrations, Storage and Privacy.
 - Onboarding has a new dark look, and Google Play is now an answer when it asks how you heard about My Vinyl+.
 - Your Library, folders and Wantlist follow the account you're using, and every change goes to the account it started in.
-- Choose where a bulk scan goes when you review it.
+- Choose where a bulk scan goes when you review it, with Platinum.
 - Folders offer to sign in to Discogs again when your session has ended.
 - Your Wantlist stays on screen when a sync fails.
 - Error messages appear in your language across the app.
@@ -53,7 +53,7 @@ include_in_header: false
 
 - Sell your records on Discogs without leaving the app: list a copy, manage My Listings, and browse a release's copies for sale.
 - Choose an artist's logo on their page and see it on artist and record pages and in Insights, with Platinum.
-- The scanner switches between Barcode, Bulk and Photo modes, and Photo finds a record from a picture of its cover.
+- The scanner switches between Barcode, Bulk and Photo modes, and Photo finds a record from a picture of its cover. Bulk mode needs Platinum.
 - Search the songs on every record in your collection.
 - Read and edit a copy's Discogs Notes on its record page.
 - Find your records, folders and Wantlist from your phone's search.
@@ -63,11 +63,11 @@ include_in_header: false
 - Each copy of a record has its own page, with its limited edition beside its grades.
 - More screens appear in your language.
 - Back up and restore vinyl colors, 3D record images and price tracking, with Platinum.
-- Exports include conditions, catalog numbers and custom fields.
+- Exports include conditions, catalog numbers and custom fields, with Platinum.
 - Sort your Wantlist by lowest price.
 - Scans pre-select the likely pressing, and can search from a sleeve back or label.
-- Save a bulk scan to your Collection or Wantlist.
-- Arrange the records in a folder your way, and undo a move.
+- Save a bulk scan to your Collection or Wantlist, with Platinum.
+- Arrange the records in a folder your way, and undo a move, with Platinum.
 
 ---
 
