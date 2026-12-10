@@ -7,7 +7,7 @@ summary: "Features, fixes, and collector workflows in the Android app. Choose yo
 platform: android
 latest_label: "Latest documented Android version"
 latest_version: "1.4.4"
-latest_summary: "A new Insights overview, a choice before analytics and crash reports, Platinum managed in the app, and fewer crashes."
+latest_summary: "A new Library view in Insights, a choice before analytics and crash reports, Platinum managed in the app, and fewer crashes."
 release_history_note: "These are the developer's Android release notes. Store availability can vary; upload dates are not presented as Google Play publication dates."
 open_release_count: 3
 include_in_header: false
@@ -15,7 +15,7 @@ include_in_header: false
 
 ### Version 1.4.4
 
-- Insights opens on a new overview of your collection, from your golden era to how long your shelf is.
+- Insights has a new Library view: your collection at a glance, from your golden era to how long your shelf is.
 - My Vinyl+ asks before it collects analytics or crash reports, and sends crash reports only when Analytics is on in Settings.
 - Manage your Platinum subscription without leaving the app.
 - Swipe through app icons in a new animated carousel, and About shows the icon you chose.
