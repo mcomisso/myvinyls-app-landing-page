@@ -23,13 +23,16 @@ include_in_header: false
 - An account's collection value history is cleared with the account and kept out of backups.
 - A backup restore keeps going when you leave Export, and shows how it went when you come back.
 - Records added in bulk count toward the right account's activity.
-- Holiday snow falls only in the top bar, and stays off when animations are removed or Battery Saver is on.
+- Holiday snow now falls only in the top bar, and its setting says so.
 - Fewer crashes: Library, Insights, Discover, folders, Export and the Wantlist show a message instead of closing when your collection can't be read.
 
 ---
 
 ### Version 1.4.3
 
+- Holiday snow falls behind Discover, Library, Search and the Wantlist from 1 December to 15 January. Turn it off with Seasonal effects in Settings, under Appearance. It stays off when animations are removed or Battery Saver is on.
+- Settings is grouped into pages: Appearance, Library, Notifications, Music, Integrations, Storage and Privacy.
+- Onboarding has a new dark look, and Google Play is now an answer when it asks how you heard about My Vinyl+.
 - Your Library, folders and Wantlist follow the account you're using, and every change goes to the account it started in.
 - Choose where a bulk scan goes when you review it.
 - Folders offer to sign in to Discogs again when your session has ended.
@@ -48,6 +51,17 @@ include_in_header: false
 
 ### Version 1.4.1
 
+- Sell your records on Discogs without leaving the app: list a copy, manage My Listings, and browse a release's copies for sale.
+- Choose an artist's logo on their page, and see it on artist and record pages and in Insights.
+- The scanner switches between Barcode, Bulk and Photo modes, and Photo finds a record from a picture of its cover.
+- Search the songs on every record in your collection.
+- Read and edit a copy's Discogs Notes on its record page.
+- Find your records, folders and Wantlist from your phone's search.
+- Share new disc and now playing story cards, straight to Instagram Stories.
+- Add a record to the folder you choose from its page.
+- Follow other collectors and compare collections from Following in Discover.
+- Each copy of a record has its own page, with its limited edition beside its grades.
+- More screens appear in your language.
 - Back up and restore vinyl colors, 3D record images and price tracking, with Platinum.
 - Exports include conditions, catalog numbers and custom fields.
 - Sort your Wantlist by lowest price.
