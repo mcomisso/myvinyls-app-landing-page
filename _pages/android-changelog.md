@@ -52,7 +52,7 @@ include_in_header: false
 ### Version 1.4.1
 
 - Sell your records on Discogs without leaving the app: list a copy, manage My Listings, and browse a release's copies for sale.
-- Choose an artist's logo on their page, and see it on artist and record pages and in Insights.
+- Choose an artist's logo on their page and see it on artist and record pages and in Insights, with Platinum.
 - The scanner switches between Barcode, Bulk and Photo modes, and Photo finds a record from a picture of its cover.
 - Search the songs on every record in your collection.
 - Read and edit a copy's Discogs Notes on its record page.
