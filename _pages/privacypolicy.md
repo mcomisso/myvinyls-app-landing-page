@@ -40,6 +40,12 @@ The Android waitlist is closed and this website no longer collects email address
 
 App, server and service-provider diagnostics can include network addresses, device and operating system information, app configuration, timestamps, errors and usage information. These records help investigate faults, operate the service and prevent abuse.
 
+## Online photo identification
+
+When you choose the OpenAI option, My Vinyl+ sends your selected photo through our server to [OpenAI](https://openai.com/policies/privacy-policy/) to identify the record. Only send photos you are comfortable sharing for this purpose.
+
+To apply [fair use limits](/terms/#fair-use-of-online-photo-identification) and investigate abuse, our server uses a keyed hash of a verified account identifier or app verification token. We keep counts of requests and scans, processing token totals, timing and any temporary restrictions. These records do not contain the photo, the recognition result, the original identifier or the verification token. We schedule these records for deletion after 35 days of inactivity.
+
 ## Website analytics and appearance
 
 The main website loads [GoatCounter](https://www.goatcounter.com/help/privacy) and [Ahrefs Web Analytics](https://help.ahrefs.com/en/articles/10247870-about-ahrefs-web-analytics) to measure visits. Their scripts receive page and browser information and can derive approximate location from a network address. Their linked documentation explains the data they process and aggregate. This is separate from analytics in the mobile apps.
@@ -93,7 +99,7 @@ My Vinyl+ is not directed at children under 13. If you believe a child has provi
 
 We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page.
 
-This policy is effective as of 2026-12-03
+Last updated 12 December 2026.
 
 ## Contact Us
 

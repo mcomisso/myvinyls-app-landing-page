@@ -29,11 +29,23 @@ With respect to MC Software Ltd’s responsibility for your use of the app, when
 
 At some point, we may wish to update the app. The app is currently available on iOS – the requirements for the system(and for any additional systems we decide to extend the availability of the app to) may change, and you’ll need to download the updates if you want to keep using the app. MC Software Ltd does not promise that it will always update the app so that it is relevant to you and/or works with the iOS version that you have installed on your device. However, you promise to always accept updates to the application when offered to you, We may also wish to stop providing the app, and may terminate use of it at any time without giving notice of termination to you. Unless we tell you otherwise, upon any termination, (a) the rights and licenses granted to you in these terms will end; (b) you must stop using the app, and (if needed) delete it from your device.
 
+## Fair use of online photo identification
+
+When you choose to send a record photo to OpenAI through My Vinyl+, your allowance is **5 online photo scans per day and 25 per calendar month**. Both limits apply, including on plans offering unlimited use of other features. The daily allowance resets at midnight UTC and the monthly allowance resets at midnight UTC on the first day of the month. Unused scans do not carry over.
+
+One scan counts when our server starts processing your photo with OpenAI, even if the search times out or finds no match. Requests we reject before that step do not count. Barcode scans, on-device searches and Apple Intelligence searches do not use this allowance.
+
+Reaching an allowance simply pauses online photo identification until the next available reset. There is no extra charge or penalty. These limits do not take away benefits we expressly promised when you bought your plan.
+
+Please do not automate submissions, bypass limits or keep sending rapid requests after the service asks you to wait. We slow requests after 10 in a minute. Sending 20 requests in a minute triggers a 15-minute pause. Repeating this within seven days, including during the pause, can block online photo identification for seven days. Rejected requests count towards these rate limits. These restrictions leave the rest of your account and collection available.
+
+We use usage counts and a protected identifier to apply these limits, as described in our [Privacy Policy](/privacypolicy/). If you think we made a mistake, contact [matteo@mcsoftware.dev](mailto:matteo@mcsoftware.dev) with the approximate time of the restriction so we can review it. Your statutory rights are unaffected.
+
 ## Changes to These Terms
 
 We may update our Terms and Conditions from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Terms and Conditions on this page.
 
-These terms and conditions are effective as of 2026-12-03
+Last updated 12 December 2026.
 
 ## Contact Us
 
