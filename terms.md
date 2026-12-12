@@ -31,7 +31,9 @@ At some point, we may wish to update the app. The app is currently available on 
 
 ## Fair use of online photo identification
 
-When you choose to send a record photo to OpenAI through My Vinyl+, your allowance is **5 online photo scans per day and 25 per calendar month**. Both limits apply, including on plans offering unlimited use of other features. The daily allowance resets at midnight UTC and the monthly allowance resets at midnight UTC on the first day of the month. Unused scans do not carry over.
+When you choose to send a record photo to OpenAI through My Vinyl+, you can make **up to 5 online photo scans per day and 25 per calendar month**, subject to the processing budget below. These limits apply even if your plan includes unlimited use of other features. The daily allowance resets at midnight UTC. Monthly limits reset at midnight UTC on the first day of the month. Unused scans do not carry over.
+
+**We cover up to USD 0.20 in estimated processing costs per account each month.** You pay nothing extra. Before each scan we reserve about USD 0.0285 of this budget. We then use the processing information returned by OpenAI to adjust the estimate. If we receive no usage information, for example after a timeout, the reservation stays in place until the monthly reset. If there is too little budget left to start another scan, online photo identification can pause before you reach 25 scans.
 
 One scan counts when our server starts processing your photo with OpenAI, even if the search times out or finds no match. Requests we reject before that step do not count. Barcode scans, on-device searches and Apple Intelligence searches do not use this allowance.
 

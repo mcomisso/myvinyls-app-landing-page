@@ -44,7 +44,7 @@ App, server and service-provider diagnostics can include network addresses, devi
 
 When you choose the OpenAI option, My Vinyl+ sends your selected photo through our server to [OpenAI](https://openai.com/policies/privacy-policy/) to identify the record. Only send photos you are comfortable sharing for this purpose.
 
-To apply [fair use limits](/terms/#fair-use-of-online-photo-identification) and investigate abuse, our server uses a keyed hash of a verified account identifier or app verification token. We keep counts of requests and scans, processing token totals, timing and any temporary restrictions. These records do not contain the photo, the recognition result, the original identifier or the verification token. We schedule these records for deletion after 35 days of inactivity.
+To apply [fair use limits](/terms/#fair-use-of-online-photo-identification) and investigate abuse, our server uses a keyed hash of a verified account identifier or app verification token. We keep counts of requests and scans, processing token totals, timing and any temporary restrictions. We use these counts to estimate processing costs against the monthly budget. These records do not contain the photo, the recognition result, the original identifier or the verification token. We schedule these records for deletion after 35 days of inactivity.
 
 ## Website analytics and appearance
 
