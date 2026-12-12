@@ -1,8 +1,8 @@
 ---
 layout: changelog
 title: "What's New in My Vinyl+"
-description: "See the latest iOS and Android updates for My Vinyl+, with separate release notes for features, fixes, and improvements."
-summary: "Features, fixes, and collector workflows in My Vinyl+. Choose iOS or Android below to see its own version history."
+description: "See the latest My Vinyl+ features and fixes for iOS, Android and Apple TV."
+summary: "Choose a platform to see new features and fixes in each version of My Vinyl+."
 platform: ios
 latest_version: "4.5.3"
 latest_summary: "My Vinyl+ 4.5.3"

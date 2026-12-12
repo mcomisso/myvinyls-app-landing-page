@@ -51,13 +51,14 @@ class ChangelogPlatformTest(unittest.TestCase):
         self.assertIn("page.platform | default: 'ios'", layout)
         nav = section(r'<nav class="changelog-platform-nav".*?</nav>', layout)
         self.assertIn('aria-label="Release history platform"', nav)
-        for route, condition, label in [
-            ("/changelog/", "!=", "iOS"),
-            ("/changelog/android/", "==", "Android"),
+        for route, platform, label in [
+            ("/changelog/", "ios", "iOS"),
+            ("/changelog/android/", "android", "Android"),
+            ("/changelog/tvos/", "tvos", "Apple TV"),
         ]:
             self.assertIn(
                 '<a href="{{ \'' + route + "' | relative_url }}\""
-                + "{% if release_platform " + condition + " 'android' %}"
+                + "{% if release_platform == '" + platform + "' %}"
                 + ' aria-current="page"{% endif %}>' + label + '</a>', nav
             )
         self.assertNotIn('role="tab', nav)
@@ -152,24 +153,29 @@ class ChangelogPlatformTest(unittest.TestCase):
     def test_rendered_routes_platform_names_and_store_targets(self):
         site = Path(os.environ['SITE_DIR'])
         self.assertFalse((site / 'test').exists(), 'Tests must not be published')
-        for route, label, other, store in [
-            ('changelog', 'iOS', 'Android', 'apps.apple.com'),
-            ('changelog/android', 'Android', 'iOS', 'play.google.com/store/apps/details?id=com.mcsoftware.myvinyl'),
+        for route, label, store in [
+            ('changelog', 'iOS', 'apps.apple.com'),
+            ('changelog/android', 'Android', 'play.google.com/store/apps/details?id=com.mcsoftware.myvinyl'),
+            ('changelog/tvos', 'Apple TV', 'apps.apple.com'),
         ]:
             html = (site / route / 'index.html').read_text()
             self.assertNotIn('{%', html)
-            expected_label = 'Latest documented Android version' if label == 'Android' else 'Latest iOS version'
+            expected_label = 'Latest documented Android version' if label == 'Android' else f'Latest {label} version'
             self.assertIn(expected_label, html)
-            self.assertNotIn('Latest ' + other + ' version', html)
+            for other in {'iOS', 'Android', 'Apple TV'} - {label}:
+                self.assertNotIn('Latest ' + other + ' version', html)
             nav = section(r'<nav class="changelog-platform-nav".*?</nav>', html)
             links = Links()
             links.feed(nav)
             current = [link for link in links.links if link['attrs'].get('aria-current') == 'page']
             self.assertEqual([link['text'] for link in current], [label])
-            self.assertEqual(len(links.links), 2)
-            self.assertTrue(all(link['attrs'].get('href') for link in links.links))
+            self.assertEqual([link['attrs']['href'] for link in links.links],
+                             ['/changelog/', '/changelog/android/', '/changelog/tvos/'])
             panel = section(r'<aside class="changelog-latest-panel".*?</aside>', html)
             self.assertIn(store, panel)
+            if label == 'Apple TV':
+                self.assertIn('Version 1.0</h2>', html)
+                self.assertIn('six-digit code', html)
             self.assertRegex(html, r'<h2 id="version-[^"]+"')
             self.assertIn('class="changelog-release is-latest"', html)
 

@@ -13,6 +13,8 @@
     {% assign release_platform = page.platform | default: 'ios' %}
     {% if release_platform == 'android' %}
         {% assign platform_label = 'Android' %}
+    {% elsif release_platform == 'tvos' %}
+        {% assign platform_label = 'Apple TV' %}
     {% else %}
         {% assign platform_label = 'iOS' %}
     {% endif %}
@@ -29,8 +31,9 @@
                         <h1 id="changelog-title">{{ page.title }}</h1>
                         <p>{{ page.summary | default: page.description }}</p>
                         <nav class="changelog-platform-nav" aria-label="Release history platform">
-                            <a href="{{ '/changelog/' | relative_url }}"{% if release_platform != 'android' %} aria-current="page"{% endif %}>iOS</a>
+                            <a href="{{ '/changelog/' | relative_url }}"{% if release_platform == 'ios' %} aria-current="page"{% endif %}>iOS</a>
                             <a href="{{ '/changelog/android/' | relative_url }}"{% if release_platform == 'android' %} aria-current="page"{% endif %}>Android</a>
+                            <a href="{{ '/changelog/tvos/' | relative_url }}"{% if release_platform == 'tvos' %} aria-current="page"{% endif %}>Apple TV</a>
                         </nav>
                     </div>
 

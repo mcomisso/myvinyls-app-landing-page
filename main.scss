@@ -2802,6 +2802,11 @@ img {
     line-height: 1.65;
   }
 
+  .changelog-platform-nav a {
+    min-width: 0;
+    padding-inline: 12px;
+  }
+
   .changelog-kicker {
     margin-bottom: var(--space-sm);
   }
