@@ -7,7 +7,7 @@ category: music-discovery
 tags: [ambulance-ltd, john-cale, guitar-pop, alternate-versions, archival-recordings, vinyl-reissues]
 author: Matteo Comisso
 reading_time: 6
-image: /assets/blog/images/2026-12-19-ambulance-ltd-lp-cale-sessions.webp
+image: /assets/blog/images/2026-12-19-ambulance-ltd-lp-cale-sessions-hero.webp
 image_alt: "A black LP with a blank blue label lies on a worn cream jacket beside an open CD case on a wooden desk, with a guitar behind it."
 ---
 
