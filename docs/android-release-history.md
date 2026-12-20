@@ -45,7 +45,10 @@ at its release commit:
 - 1.4.4, beta builds 53 to 56: `changelogs/53.txt` to `changelogs/56.txt`, read
   against the merges from `b7972b9552afca741cddd777a7a7e7027d6c606e` to build
   56's release commit `b8b333162c22b8bbc5e1be6f7761c5cc76f54d4d`, which add the
-  About app icon fix `31374e3c86816782366ca6938de9ff1cde89aaff`.
+  About app icon fix `31374e3c86816782366ca6938de9ff1cde89aaff`. The merges from there
+  to `6f9a8b40703895b9d7d2251e711d585f12987a68` (after beta 58) add Discover's signed-out fix
+  (#154), the TalkBack and pressing list fixes (#160), Wantlist price alerts (#161) and the support email details (#162).
+  CSV import is left out: `collection_import_enabled` is off by default.
 
 These tags identify uploaded source, not a verified publication date. Their
 messages explicitly distinguish submission/review from publication. The public

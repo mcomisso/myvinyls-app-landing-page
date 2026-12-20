@@ -7,7 +7,7 @@ summary: "Features, fixes, and collector workflows in the Android app. Choose yo
 platform: android
 latest_label: "Latest documented Android version"
 latest_version: "1.4.4"
-latest_summary: "A new Library view in Insights, a choice before analytics and crash reports, Platinum managed in the app, and fewer crashes."
+latest_summary: "Wantlist price alerts, a new Library view in Insights, a choice before analytics and crash reports, Platinum managed in the app, and fewer crashes."
 release_history_note: "These are the developer's Android release notes. Store availability can vary; upload dates are not presented as Google Play publication dates."
 open_release_count: 3
 include_in_header: false
@@ -15,6 +15,7 @@ include_in_header: false
 
 ### Version 1.4.4
 
+- Set a price alert on a Wantlist pressing with Platinum: choose your maximum price including shipping, where it ships and the lowest record grade you'll accept, and My Vinyl+ alerts you when a copy matches.
 - Insights has a new Library view: your collection at a glance, from your golden era to how long your shelf is.
 - My Vinyl+ asks before it collects analytics or crash reports, and sends crash reports only when Analytics is on in Settings.
 - Manage your Platinum subscription without leaving the app.
@@ -25,6 +26,9 @@ include_in_header: false
 - Records added in bulk count toward the right account's activity.
 - Holiday snow now falls only in the top bar, and its setting says so.
 - Fewer crashes: Library, Insights, Discover, folders, Export and the Wantlist show a message instead of closing when your collection can't be read.
+- Discover loads again while you're signed out.
+- TalkBack reads each search result once, and the scanner's pressing list shows titles and details in full.
+- Contact Support in About fills in your app version, language and user ID, so support can find your account.
 
 ---
 
