@@ -157,6 +157,8 @@
             </section>
         </main>
 
+        {% unless jekyll.environment == "production" %}{% if page.url == "/" %}{% include home-prototypes/switcher.html %}{% endif %}{% endunless %}
+
         {% include footer.html %}
 
         <!-- Structured Data: VideoObject -->

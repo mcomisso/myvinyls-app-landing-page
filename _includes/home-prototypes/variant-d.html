@@ -1,0 +1,98 @@
+<div class="hp-d" data-hp-d>
+    <section class="hp-d-hero" aria-labelledby="hp-d-title">
+        <p class="hp-d-eyebrow">My Vinyl+</p>
+        <h1 id="hp-d-title">Your collection.<br>Precisely.</h1>
+        <p class="hp-d-lede">The calm, fast way to know what you own: on iPhone, iPad and Android.</p>
+        {% include home-prototypes/badges.html %}
+        <p class="hp-d-small">Free to download. One-time unlock available.</p>
+        <div class="hp-d-stage" aria-hidden="true">
+            <img class="hp-d-stage__side" src="{{ 'assets/screens/my-vinyls-collection-grid-view.webp' | relative_url }}" alt="" width="800" height="800">
+            <img class="hp-d-stage__main" src="{{ 'assets/screens/my-vinyls-album-detail-vinyl-disc.webp' | relative_url }}" alt="" width="800" height="800">
+            <img class="hp-d-stage__side" src="{{ 'assets/screens/my-vinyls-album-artwork-display.webp' | relative_url }}" alt="" width="800" height="800">
+        </div>
+    </section>
+
+    {% include press-marquee.html %}
+
+    <section class="hp-d-chapters" aria-label="Features">
+        <div class="hp-d-chapters__media" aria-hidden="true">
+            <img data-hp-d-shot="scan" class="is-active" src="{{ 'assets/screens/my-vinyls-album-detail-vinyl-disc.webp' | relative_url }}" alt="" width="800" height="800">
+            <img data-hp-d-shot="check" src="{{ 'assets/screens/my-vinyls-collection-grid-view.webp' | relative_url }}" alt="" width="800" height="800">
+            <img data-hp-d-shot="release" src="{{ 'assets/screens/my-vinyls-release-detail-artwork.webp' | relative_url }}" alt="" width="800" height="800">
+            <img data-hp-d-shot="sync" src="{{ 'assets/screens/my-vinyls-album-detail-genres.webp' | relative_url }}" alt="" width="800" height="800">
+        </div>
+        <div class="hp-d-chapters__text">
+            <article class="hp-d-chapter" data-hp-d-chapter="scan">
+                <img class="hp-d-chapter__inline" src="{{ 'assets/screens/my-vinyls-album-detail-vinyl-disc.webp' | relative_url }}" alt="Album detail" width="800" height="800">
+                <p class="hp-d-chapter__no">01 · Scan</p>
+                <h2>Point. Scan. Done.</h2>
+                <p>Barcode scanning adds a record in seconds, and tells you if it's already on your shelf.</p>
+            </article>
+            <article class="hp-d-chapter" data-hp-d-chapter="check">
+                <img class="hp-d-chapter__inline" src="{{ 'assets/screens/my-vinyls-collection-grid-view.webp' | relative_url }}" alt="Collection grid" width="800" height="800">
+                <p class="hp-d-chapter__no">02 · Shop</p>
+                <h2>Never buy the same record twice.</h2>
+                <p>Your whole collection, offline, searchable in the aisle of any record shop.</p>
+            </article>
+            <article class="hp-d-chapter" data-hp-d-chapter="release">
+                <img class="hp-d-chapter__inline" src="{{ 'assets/screens/my-vinyls-release-detail-artwork.webp' | relative_url }}" alt="Release detail" width="800" height="800">
+                <p class="hp-d-chapter__no">03 · Identify</p>
+                <h2>The right pressing, first time.</h2>
+                <p>Variants, credits and pressing details from Discogs, laid out so you can actually compare them.</p>
+            </article>
+            <article class="hp-d-chapter" data-hp-d-chapter="sync">
+                <img class="hp-d-chapter__inline" src="{{ 'assets/screens/my-vinyls-album-detail-genres.webp' | relative_url }}" alt="Album genres" width="800" height="800">
+                <p class="hp-d-chapter__no">04 · Sync</p>
+                <h2>Discogs, both ways.</h2>
+                <p>Connect once. Changes flow back and forth automatically.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="hp-d-press" aria-labelledby="hp-d-press-title">
+        <h2 class="hp-d-section-title" id="hp-d-press-title">In the press.</h2>
+        <div class="hp-d-press__tabs" role="tablist" aria-label="Press reviews">
+            {% for outlet in site.data.press %}
+            <button type="button" role="tab" id="hp-d-tab-{{ forloop.index }}" aria-controls="hp-d-panel-{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" {% unless forloop.first %}tabindex="-1"{% endunless %} data-hp-d-tab>{% include press-logos/{{ outlet.logo }} %}<span class="sr-only">{{ outlet.name }}</span></button>
+            {% endfor %}
+        </div>
+        {% for outlet in site.data.press %}
+        <div class="hp-d-press__panel" role="tabpanel" id="hp-d-panel-{{ forloop.index }}" aria-labelledby="hp-d-tab-{{ forloop.index }}" {% unless forloop.first %}hidden{% endunless %}>
+            <q lang="{{ outlet.lang }}">{{ outlet.headline }}</q>
+            <p>{{ outlet.summary }}</p>
+            <a href="{{ outlet.url }}" target="_blank" rel="noopener">Read the review on {{ outlet.name }} ({{ outlet.language }}) ↗</a>
+        </div>
+        {% endfor %}
+    </section>
+
+    <section class="hp-d-reviews" aria-labelledby="hp-d-reviews-title">
+        <h2 class="hp-d-section-title" id="hp-d-reviews-title">Loved on the App Store.</h2>
+        <ul class="hp-d-reviews__row" tabindex="0" aria-label="App Store reviews, scroll sideways">
+            {% for review in site.data.app_reviews %}
+            <li>
+                {% include home-prototypes/stars.html %}
+                <blockquote>{{ review.text }}</blockquote>
+                <p>{{ review.author }}, {{ review.country }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="hp-d-faq" aria-labelledby="hp-d-faq-title">
+        <h2 class="hp-d-section-title" id="hp-d-faq-title">Questions? Answers.</h2>
+        {% for item in site.data.home_faq %}
+        <details>
+            <summary>{{ item.question }}</summary>
+            <div>{{ item.answer | markdownify }}</div>
+        </details>
+        {% endfor %}
+        <p class="hp-d-faq__more"><a href="{{ '/faq/' | relative_url }}">See the full FAQ ›</a></p>
+    </section>
+
+    <section class="hp-d-cta" aria-labelledby="hp-d-cta-title">
+        <img src="{{ site.app_icon | relative_url }}" alt="" width="96" height="96">
+        <h2 id="hp-d-cta-title">Take your collection record shopping.</h2>
+        {% include home-prototypes/badges.html %}
+        <p class="hp-d-cta__links"><a href="{{ '/changelog/' | relative_url }}">What's new in My Vinyl+ ›</a><a href="{{ '/changelog/android/' | relative_url }}">What’s new on Android ›</a></p>
+    </section>
+</div>

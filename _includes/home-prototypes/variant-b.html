@@ -1,0 +1,95 @@
+{%- assign albums = site.data.home_prototype_albums.albums -%}
+<div class="hp-b" data-hp-b>
+    <script type="application/json" id="hp-b-titles">[{% for album in albums limit: 6 %}{{ album.name | append: " — " | append: album.artist | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+    <section class="hp-b-hero" aria-labelledby="hp-b-title">
+        <div class="hp-b-wash" aria-hidden="true">
+            {% for album in albums limit: 6 %}
+            <img src="{{ album.artwork | replace: '240x240bb', '600x600bb' }}" alt="" data-hp-b-wash{% if forloop.first %} class="is-active"{% endif %}>
+            {% endfor %}
+        </div>
+        <div class="hp-b-hero__inner">
+            <div class="hp-b-hero__copy">
+                <p class="hp-b-now"><span class="hp-b-now__eq" aria-hidden="true"><i></i><i></i><i></i></span>Now spinning · <strong data-hp-b-now>{{ albums[0].name }} — {{ albums[0].artist }}</strong></p>
+                <h1 id="hp-b-title">Pull a record off the shelf. It's already in your phone.</h1>
+                <p class="hp-b-lede">My Vinyl+ keeps your whole collection with you: synced with Discogs, scannable by barcode, and browsable offline.</p>
+                {% include home-prototypes/badges.html %}
+                <p class="hp-b-small">Free to download · One-time unlock available</p>
+            </div>
+            <div class="hp-b-device">
+                <div class="hp-b-device__covers" aria-hidden="true">
+                    {% for album in albums limit: 6 %}
+                    <img src="{{ album.artwork }}" alt="" width="120" height="120" data-hp-b-cover{% if forloop.first %} class="is-active"{% endif %}>
+                    {% endfor %}
+                </div>
+                <div class="hp-b-phone">
+                    <video autoplay muted loop playsinline poster="{{ 'assets/media/hero-poster.webp' | relative_url }}" aria-label="My Vinyl+ app preview">
+                        <source src="{{ 'assets/media/hero-swift.mp4' | relative_url }}" type="video/mp4">
+                        <track kind="captions" src="{{ 'assets/media/hero-swift.vtt' | relative_url }}" srclang="en" label="English">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% include press-marquee.html %}
+
+    <section class="hp-b-rooms" aria-label="What it does">
+        <article class="hp-b-room" style="--room: #2f7f86">
+            <img src="{{ 'assets/screens/my-vinyls-album-detail-vinyl-disc.webp' | relative_url }}" alt="Album detail with the vinyl record" width="800" height="800">
+            <div><p class="hp-b-kicker">In the shop</p><h2>Know before you buy.</h2><p>Scan the barcode and see in seconds whether that pressing is already on your shelf.</p></div>
+        </article>
+        <article class="hp-b-room" style="--room: #b0285a">
+            <img src="{{ 'assets/screens/my-vinyls-release-detail-artwork.webp' | relative_url }}" alt="Release detail with artwork" width="800" height="800">
+            <div><p class="hp-b-kicker">On the hunt</p><h2>Find the right release.</h2><p>Variants, matrix details and credits from Discogs, without the friction.</p></div>
+        </article>
+        <article class="hp-b-room" style="--room: #6b5a8e">
+            <img src="{{ 'assets/screens/my-vinyls-collection-grid-view.webp' | relative_url }}" alt="Collection grid view" width="800" height="800">
+            <div><p class="hp-b-kicker">At home</p><h2>Rediscover what you own.</h2><p>Your collection, offline, artwork first. A random record every day to put on.</p></div>
+        </article>
+    </section>
+
+    <section class="hp-b-press" aria-labelledby="hp-b-press-title">
+        <h2 class="hp-b-section-title" id="hp-b-press-title">What the press heard</h2>
+        <div class="hp-b-press__list">
+            {% for outlet in site.data.press %}
+            <a class="hp-b-quote" href="{{ outlet.url }}" target="_blank" rel="noopener">
+                <span class="hp-b-quote__logo">{% include press-logos/{{ outlet.logo }} %}<span class="sr-only">{{ outlet.name }}</span></span>
+                <q lang="{{ outlet.lang }}">{{ outlet.headline }}</q>
+                <span class="hp-b-quote__summary">{{ outlet.summary }}</span>
+                <span class="hp-b-quote__meta">{{ outlet.date | date: '%-d %B %Y' }} · {{ outlet.language }} · Read ↗</span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="hp-b-reviews" aria-labelledby="hp-b-reviews-title">
+        <h2 class="hp-b-section-title" id="hp-b-reviews-title">Five stars from collectors</h2>
+        <ul class="hp-b-reviews__row" tabindex="0" aria-label="App Store reviews, scroll sideways">
+            {% for review in site.data.app_reviews %}
+            <li>
+                {% include home-prototypes/stars.html %}
+                <blockquote>“{{ review.text }}”</blockquote>
+                <p>{{ review.author }} · App Store {{ review.country }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="hp-b-faq" aria-labelledby="hp-b-faq-title">
+        <h2 class="hp-b-section-title" id="hp-b-faq-title">Questions</h2>
+        {% for item in site.data.home_faq %}
+        <details{% if forloop.first %} open{% endif %}>
+            <summary>{{ item.question }}</summary>
+            <div>{{ item.answer | markdownify }}</div>
+        </details>
+        {% endfor %}
+        <p class="hp-b-faq__more">More in the <a href="{{ '/faq/' | relative_url }}">full FAQ</a>.</p>
+    </section>
+
+    <section class="hp-b-cta" aria-labelledby="hp-b-cta-title">
+        <h2 id="hp-b-cta-title">Put the needle down.</h2>
+        <p>My Vinyl+ for iPhone, iPad and Android.</p>
+        {% include home-prototypes/badges.html %}
+        <p class="hp-b-cta__links"><a href="{{ '/changelog/' | relative_url }}">What's new in My Vinyl+</a> · <a href="{{ '/changelog/android/' | relative_url }}">What’s new on Android</a></p>
+    </section>
+</div>

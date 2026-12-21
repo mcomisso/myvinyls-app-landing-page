@@ -1,0 +1,86 @@
+{%- assign albums = site.data.home_prototype_albums.albums -%}
+<div class="hp-c" data-hp-c>
+    <section class="hp-c-hero" aria-labelledby="hp-c-title">
+        <div class="hp-c-hero__head">
+            <h1 id="hp-c-title">Flip through the crate.<br><span>Know what you already own.</span></h1>
+            <div class="hp-c-hero__side">
+                <p>My Vinyl+ checks every record against your collection in seconds, synced with Discogs and available offline.</p>
+                {% include home-prototypes/badges.html %}
+                <p class="hp-c-small">Free to download. One-time unlock available.</p>
+            </div>
+        </div>
+
+        <div class="hp-c-crate">
+            <ul class="hp-c-crate__row" aria-label="Records in the crate. Choose one to check it against your collection.">
+                {% for album in albums limit: 18 %}
+                {%- assign owned = forloop.index0 | modulo: 3 -%}
+                <li>
+                    <button type="button" class="hp-c-record" data-hp-c-record data-owned="{% if owned == 0 %}true{% else %}false{% endif %}" data-title="{{ album.name | escape }}" data-artist="{{ album.artist | escape }}" data-year="{{ album.release_date | slice: 0, 4 }}" aria-pressed="false">
+                        <img src="{{ album.artwork | replace: '240x240bb', '400x400bb' }}" alt="{{ album.name | escape }} by {{ album.artist | escape }}" width="200" height="200" {% if forloop.index > 6 %}loading="lazy"{% endif %}>
+                    </button>
+                </li>
+                {% endfor %}
+            </ul>
+            <div class="hp-c-check" data-hp-c-check aria-live="polite">
+                <span class="hp-c-check__icon" aria-hidden="true"><i class="fas fa-barcode"></i></span>
+                <span class="hp-c-check__text"><strong data-hp-c-check-title>Pick a record from the crate</strong><span data-hp-c-check-detail>We'll check it against your collection.</span></span>
+            </div>
+        </div>
+    </section>
+
+    {% include press-marquee.html %}
+
+    <section class="hp-c-dividers" aria-labelledby="hp-c-dividers-title">
+        <h2 class="hp-c-title" id="hp-c-dividers-title">What's in the crate</h2>
+        <ul class="hp-c-dividers__row" tabindex="0" aria-label="Features, scroll sideways">
+            <li class="hp-c-divider"><span class="hp-c-divider__tab">S</span><img src="{{ 'assets/screens/my-vinyls-album-detail-vinyl-disc.webp' | relative_url }}" alt="Album detail" width="800" height="800" loading="lazy"><h3>Scan</h3><p>Point at a barcode, add it, or see you already own it.</p></li>
+            <li class="hp-c-divider"><span class="hp-c-divider__tab">D</span><img src="{{ 'assets/screens/my-vinyls-album-detail-genres.webp' | relative_url }}" alt="Album genres" width="800" height="800" loading="lazy"><h3>Discogs</h3><p>Two-way sync. Your whole collection in minutes.</p></li>
+            <li class="hp-c-divider"><span class="hp-c-divider__tab">P</span><img src="{{ 'assets/screens/my-vinyls-release-detail-artwork.webp' | relative_url }}" alt="Release detail" width="800" height="800" loading="lazy"><h3>Pressings</h3><p>Compare variants and find the exact release.</p></li>
+            <li class="hp-c-divider"><span class="hp-c-divider__tab">W</span><img src="{{ 'assets/screens/my-vinyls-album-images-gallery.webp' | relative_url }}" alt="Album images gallery" width="800" height="800" loading="lazy"><h3>Wantlist</h3><p>Keep track of what you're hunting for next.</p></li>
+            <li class="hp-c-divider"><span class="hp-c-divider__tab">O</span><img src="{{ 'assets/screens/my-vinyls-collection-grid-view.webp' | relative_url }}" alt="Collection grid" width="800" height="800" loading="lazy"><h3>Offline</h3><p>Browse and search everything, no signal needed.</p></li>
+            <li class="hp-c-divider"><span class="hp-c-divider__tab">A</span><img src="{{ 'assets/screens/my-vinyls-artist-profile.webp' | relative_url }}" alt="Artist profile" width="800" height="800" loading="lazy"><h3>Artists</h3><p>Biographies next to your records.</p></li>
+        </ul>
+    </section>
+
+    <section class="hp-c-reviews" aria-labelledby="hp-c-reviews-title">
+        <h2 class="hp-c-title" id="hp-c-reviews-title">Reviewed</h2>
+        <ul class="hp-c-sleeves" tabindex="0" aria-label="Press and App Store reviews, scroll sideways">
+            {% for outlet in site.data.press %}
+            <li class="hp-c-sleeve hp-c-sleeve--press">
+                <a href="{{ outlet.url }}" target="_blank" rel="noopener">
+                    <span class="hp-c-sleeve__logo">{% include press-logos/{{ outlet.logo }} %}<span class="sr-only">{{ outlet.name }}</span></span>
+                    <q lang="{{ outlet.lang }}">{{ outlet.headline }}</q>
+                    <span class="hp-c-sleeve__summary">{{ outlet.summary }}</span>
+                    <span class="hp-c-sleeve__meta">{{ outlet.date | date: '%-d %b %Y' }} · {{ outlet.language }} · Read ↗</span>
+                </a>
+            </li>
+            {% endfor %}
+            {% for review in site.data.app_reviews %}
+            <li class="hp-c-sleeve">
+                {% include home-prototypes/stars.html %}
+                <blockquote>“{{ review.text }}”</blockquote>
+                <p class="hp-c-sleeve__meta">{{ review.author }} · App Store {{ review.country }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="hp-c-faq" aria-labelledby="hp-c-faq-title">
+        <h2 class="hp-c-title" id="hp-c-faq-title">Before you dig in</h2>
+        <div class="hp-c-faq__list">
+            {% for item in site.data.home_faq %}
+            <details{% if forloop.first %} open{% endif %}>
+                <summary>{{ item.question }}</summary>
+                <div>{{ item.answer | markdownify }}</div>
+            </details>
+            {% endfor %}
+        </div>
+        <p class="hp-c-faq__more">More in the <a href="{{ '/faq/' | relative_url }}">full FAQ</a>.</p>
+    </section>
+
+    <section class="hp-c-cta" aria-labelledby="hp-c-cta-title">
+        <h2 id="hp-c-cta-title">Bring the crate with you.</h2>
+        {% include home-prototypes/badges.html %}
+        <p class="hp-c-cta__links"><a href="{{ '/changelog/' | relative_url }}">What's new in My Vinyl+</a> · <a href="{{ '/changelog/android/' | relative_url }}">What’s new on Android</a></p>
+    </section>
+</div>

@@ -1,0 +1,84 @@
+<div class="hp-a">
+    <section class="hp-a-hero" aria-labelledby="hp-a-title">
+        <div class="hp-a-hero__copy">
+            <p class="hp-a-catalog"><span>MV+ 001</span><span>Side A</span><span>33⅓ rpm</span></p>
+            <h1 class="hp-a-hero__title" id="hp-a-title">Every record you own, <em>in your pocket.</em></h1>
+            <p class="hp-a-hero__lede">Scan a barcode, check what's already on your shelf, and find the right pressing before you reach the till. My Vinyl+ syncs with Discogs and works offline.</p>
+            {% include home-prototypes/badges.html %}
+            <p class="hp-a-hero__small">Free to download. One-time unlock available.</p>
+        </div>
+        <figure class="hp-a-sleeve">
+            <div class="hp-a-sleeve__disc" aria-hidden="true"><span></span></div>
+            <img class="hp-a-sleeve__art" data-hp-a-screen src="{{ 'assets/screens/my-vinyls-album-detail-vinyl-disc.webp' | relative_url }}" alt="My Vinyl+ album detail screen" width="800" height="800">
+            <figcaption data-hp-a-caption>Fig. 1 — Scan and check in seconds</figcaption>
+        </figure>
+    </section>
+
+    {% include press-marquee.html %}
+
+    <section class="hp-a-tracklist" aria-labelledby="hp-a-tracks-title">
+        <div class="hp-a-tracklist__head">
+            <h2 id="hp-a-tracks-title">Tracklist</h2>
+            <p>Six things collectors use it for. Choose a track to see it in the app.</p>
+        </div>
+        <ol class="hp-a-tracks">
+            <li><button type="button" data-screen="{{ 'assets/screens/my-vinyls-album-detail-vinyl-disc.webp' | relative_url }}" aria-pressed="true"><span class="hp-a-tracks__no">A1</span><span class="hp-a-tracks__name"><span>Scan and check in seconds</span><small>Point the camera at a barcode to see if a record is already on your shelf.</small></span><span class="hp-a-tracks__time">0:03</span></button></li>
+            <li><button type="button" data-screen="{{ 'assets/screens/my-vinyls-collection-grid-view.webp' | relative_url }}" aria-pressed="false"><span class="hp-a-tracks__no">A2</span><span class="hp-a-tracks__name"><span>Avoid buying the same record twice</span><small>Check your collection while crate digging, at fairs, or in the shop.</small></span><span class="hp-a-tracks__time">0:05</span></button></li>
+            <li><button type="button" data-screen="{{ 'assets/screens/my-vinyls-release-detail-artwork.webp' | relative_url }}" aria-pressed="false"><span class="hp-a-tracks__no">A3</span><span class="hp-a-tracks__name"><span>Find the right pressing</span><small>Compare versions, variants and pressing details without the usual Discogs friction.</small></span><span class="hp-a-tracks__time">0:12</span></button></li>
+            <li><button type="button" data-screen="{{ 'assets/screens/my-vinyls-album-detail-genres.webp' | relative_url }}" aria-pressed="false"><span class="hp-a-tracks__no">B1</span><span class="hp-a-tracks__name"><span>Two-way Discogs sync</span><small>Connect your account and your whole collection arrives in minutes.</small></span><span class="hp-a-tracks__time">2:00</span></button></li>
+            <li><button type="button" data-screen="{{ 'assets/screens/my-vinyls-artist-profile.webp' | relative_url }}" aria-pressed="false"><span class="hp-a-tracks__no">B2</span><span class="hp-a-tracks__name"><span>Get to know the artists</span><small>Profiles and biographies right next to your records.</small></span><span class="hp-a-tracks__time">3:41</span></button></li>
+            <li><button type="button" data-screen="{{ 'assets/screens/my-vinyls-album-artwork-display.webp' | relative_url }}" aria-pressed="false"><span class="hp-a-tracks__no">B3</span><span class="hp-a-tracks__name"><span>Rediscover what you own</span><small>Let the artwork lead, even offline, and pull out records you haven't played in years.</small></span><span class="hp-a-tracks__time">∞</span></button></li>
+        </ol>
+    </section>
+
+    <section class="hp-a-press" aria-labelledby="hp-a-press-title">
+        <h2 class="hp-a-label" id="hp-a-press-title">From the press</h2>
+        <div class="hp-a-press__list">
+            {% for outlet in site.data.press %}
+            <a class="hp-a-pull" href="{{ outlet.url }}" target="_blank" rel="noopener">
+                <span class="hp-a-pull__logo">{% include press-logos/{{ outlet.logo }} %}<span class="sr-only">{{ outlet.name }}</span></span>
+                <q lang="{{ outlet.lang }}">{{ outlet.headline }}</q>
+                <span class="hp-a-pull__summary">{{ outlet.summary }}</span>
+                <span class="hp-a-pull__meta"><time datetime="{{ outlet.date | date: '%Y-%m-%d' }}">{{ outlet.date | date: '%-d %B %Y' }}</time> · In {{ outlet.language }} · Read the review ↗</span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="hp-a-notes" aria-labelledby="hp-a-notes-title">
+        <h2 class="hp-a-label" id="hp-a-notes-title">Liner notes, from the App Store</h2>
+        <div class="hp-a-notes__columns">
+            {% for review in site.data.app_reviews %}
+            <figure>
+                {% include home-prototypes/stars.html %}
+                <blockquote>{{ review.text }}</blockquote>
+                <figcaption>— {{ review.author }}, {{ review.country }}</figcaption>
+            </figure>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="hp-a-faq" aria-labelledby="hp-a-faq-title">
+        <h2 class="hp-a-label" id="hp-a-faq-title">Credits &amp; questions</h2>
+        <div class="hp-a-faq__list">
+            {% for item in site.data.home_faq %}
+            <details{% if forloop.first %} open{% endif %}>
+                <summary><span class="hp-a-faq__no">0{{ forloop.index }}</span><span>{{ item.question }}</span></summary>
+                <div class="hp-a-faq__answer">{{ item.answer | markdownify }}</div>
+            </details>
+            {% endfor %}
+        </div>
+        <p class="hp-a-faq__more">More answers in the <a href="{{ '/faq/' | relative_url }}">full FAQ</a>.</p>
+    </section>
+
+    <section class="hp-a-back" aria-labelledby="hp-a-back-title">
+        <div class="hp-a-back__inner">
+            <p class="hp-a-catalog"><span>Side B</span><span>Back cover</span></p>
+            <h2 id="hp-a-back-title">Take your collection record shopping.</h2>
+            <p>iPhone, iPad and Android. Free to download, syncs with Discogs.</p>
+            {% include home-prototypes/badges.html %}
+            <div class="hp-a-barcode" aria-hidden="true"><span></span><small>MV+ 001 · Made with care in London</small></div>
+            <p class="hp-a-back__links"><a href="{{ '/changelog/' | relative_url }}">What's new in My Vinyl+</a><a href="{{ '/changelog/android/' | relative_url }}">What’s new on Android</a></p>
+        </div>
+    </section>
+</div>
