@@ -60,6 +60,9 @@
 
 	{% if include.journal %}
 	<link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}">
+	{% if page.layout == 'default' %}
+	<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+	{% endif %}
 	{% else %}
 	<!-- Fonts -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,7 +79,6 @@
 
 	<!-- LCP Preload Hints -->
 	<link rel="preload" href="{{ 'assets/appicon.webp' | relative_url }}" as="image">
-	<link rel="preload" href="{{ 'assets/screens/my-vinyls-album-artwork-display.webp' | relative_url }}" as="image">
 
 	{% endif %}
 

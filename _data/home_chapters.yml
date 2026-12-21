@@ -1,25 +1,25 @@
 # Homepage feature chapters. The pinned screen on desktop follows the chapter in view.
-- id: scan
-  label: Scan
-  title: Point. Scan. Done.
-  body: Barcode scanning adds a record in seconds, and tells you if it's already on your shelf.
-  image: assets/screens/my-vinyls-album-detail-vinyl-disc.webp
-  alt: My Vinyl+ app album detail page with spinning vinyl disc animation
 - id: shop
-  label: Shop
-  title: Never buy the same record twice.
-  body: Your whole collection, offline and searchable in the aisle of any record shop.
+  label: In the shop
+  title: Check your shelves.
+  body: Search your saved collection by artist or title, even offline in a basement record shop.
   image: assets/screens/my-vinyls-collection-grid-view.webp
-  alt: My Vinyl+ iPhone app collection view showing vinyl record album grid
+  alt: Collection search above a grid of album covers.
 - id: identify
-  label: Identify
-  title: The right pressing, first time.
-  body: Variants, credits and pressing details from millions of Discogs releases, laid out so you can actually compare them.
+  label: Pressings
+  title: Match the copy in hand.
+  body: Scan a barcode to find possible matches on Discogs. Check the label, year and sleeve photos before you add a record.
   image: assets/screens/my-vinyls-release-detail-artwork.webp
-  alt: My Vinyl+ app release detail with album artwork and vinyl record
-- id: sync
-  label: Sync
-  title: Discogs, both ways.
-  body: Connect once. Changes flow back and forth automatically.
-  image: assets/screens/my-vinyls-album-detail-genres.webp
-  alt: My Vinyl+ app showing album details with genre tags
+  alt: A 2009 double LP by Them Crooked Vultures with the DGC label and sleeve photos.
+- id: wantlist
+  label: Wantlist
+  title: Save the edition you want.
+  body: Looking for the gatefold with the booklet? Save that release to your Discogs wantlist for the next record fair.
+  image: assets/screens/my-vinyls-wantlist-album-view.webp
+  alt: Get To Heaven on the wantlist, with notes about the gatefold sleeve and booklet.
+- id: browse
+  label: At home
+  title: Pick the next record.
+  body: Browse by cover, open an old favourite and explore its sleeve photos before you pull it off the shelf.
+  image: assets/screens/my-vinyls-album-artwork-display.webp
+  alt: An album sleeve, vinyl disc and a row of release photos in My Vinyl+.

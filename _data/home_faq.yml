@@ -1,13 +1,13 @@
 # Homepage FAQ. Also rendered as FAQPage structured data in _layouts/default.html.
-- question: Why not just use Discogs?
-  answer: "Discogs gives you the database. My Vinyl+ gives you a faster mobile experience for checking your collection, finding the right release, and enjoying your records every day. It still syncs with Discogs, so you keep the connection and the data depth."
+- question: Why use My Vinyl+ if I already use Discogs?
+  answer: "Keep your existing Discogs collection and wantlist. My Vinyl+ lets you search your saved records offline, browse by cover and check pressing details while you shop."
 - question: Does it sync with Discogs?
-  answer: "Yes. Connect your account and sync your entire collection in minutes. Changes sync both ways automatically."
+  answer: "Yes. Connect your Discogs account to bring in your collection and wantlist. When you add a record in My Vinyl+, it also appears on Discogs."
 - question: How does pricing work?
-  answer: "Free to download with core features included. Unlock everything with a one-time purchase or optional subscription. Prefer not to subscribe? A one-time unlock is available."
+  answer: "My Vinyl+ is free to download. Platinum adds extras such as spreadsheet export. Check the app for subscriptions and any one-time lifetime purchase available on your device."
 - question: Does it work offline?
-  answer: "Your entire collection is stored locally. Browse and search your records anywhere, even without internet."
+  answer: "You can browse and search records already saved on your device. You need an internet connection to look up new releases on Discogs and sync changes."
 - question: Is it available on Android?
   answer: "Yes. My Vinyl+ is on Google Play as well as the App Store for iPhone and iPad. Follow the [Android release notes](/changelog/android/) for the latest features and fixes."
 - question: What formats are supported?
-  answer: "Everything in the Discogs database — vinyl, CD, cassette, 8-track, and more."
+  answer: "You can catalogue vinyl, CDs, cassettes and other formats listed on Discogs."

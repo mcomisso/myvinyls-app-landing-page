@@ -1,5 +1,7 @@
+{% assign store_placement = include.placement | default: page.category | default: 'index' %}
+{% assign store_area = page.layout | replace: 'default', 'home' %}
 <section class="journal-cta">
   <div><h2>Good records. Well kept.</h2><p>Keep your collection close with My Vinyl+.</p></div>
-  <a class="journal-read-link" href="{{ site.appstore_link }}">Download for iPhone <span aria-hidden="true">↗</span></a>
-  <a class="journal-read-link" href="{{ site.playstore_link }}">Download for Android <span aria-hidden="true">↗</span></a>
+  <a class="journal-read-link" href="{{ site.appstore_link }}" data-goatcounter-click="store-{{ store_area }}-{{ store_placement }}-ios" data-goatcounter-title="App Store, {{ store_placement }}">Download for iPhone <span aria-hidden="true">↗</span></a>
+  <a class="journal-read-link" href="{{ site.playstore_link }}" data-goatcounter-click="store-{{ store_area }}-{{ store_placement }}-android" data-goatcounter-title="Google Play, {{ store_placement }}">Download for Android <span aria-hidden="true">↗</span></a>
 </section>

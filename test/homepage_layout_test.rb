@@ -10,16 +10,16 @@ class HomepageLayoutTest < Minitest::Test
   BADGES = File.read(File.join(ROOT, "_includes/store-badges.html"))
   HOME_SCRIPT = File.read(File.join(ROOT, "assets/js/home.js"))
   CHAPTERS = YAML.safe_load_file(File.join(ROOT, "_data/home_chapters.yml"))
-  STYLES = File.read(File.join(ROOT, "main.scss"))
+  STYLES = File.read(File.join(ROOT, "assets/css/home.css"))
   ANIMATIONS = File.read(File.join(ROOT, "assets/js/animations.js"))
-  PRESS_STRIP = File.read(File.join(ROOT, "_includes/press-marquee.html"))
+  JOURNAL_CTA = File.read(File.join(ROOT, "_includes/journal-cta.html"))
   PRESS = YAML.safe_load_file(File.join(ROOT, "_data/press.yml"), permitted_classes: [Date])
   FAQ = YAML.safe_load_file(File.join(ROOT, "_data/home_faq.yml"))
 
   def test_homepage_leads_with_the_product_chapters_hero
     assert_includes LAYOUT, 'class="home-hero"'
-    assert_includes LAYOUT, "Your collection.<br>Precisely."
-    assert_includes LAYOUT, "Free to download. One-time unlock available."
+    assert_includes LAYOUT, "Do I already own this pressing?"
+    assert_includes LAYOUT, "Free to download. Optional Platinum upgrade."
     assert_includes LAYOUT, "store-badges.html"
     assert_includes LAYOUT, "assets/js/home.js"
     refute_includes LAYOUT, "beta-organizer.html"
@@ -41,22 +41,22 @@ class HomepageLayoutTest < Minitest::Test
     assert_includes LAYOUT, "data-chapter-shot"
     assert_includes LAYOUT, "home-chapter__inline"
     assert_includes HOME_SCRIPT, "requestAnimationFrame"
-    assert_match(/\.home-chapters__media \{.*?position: sticky;/m, STYLES)
+    assert_match(/\.home-chapters__media \{.*?position:\s*sticky;/m, STYLES)
     CHAPTERS.each { |chapter| assert File.exist?(File.join(ROOT, chapter.fetch("image"))), chapter.fetch("image") }
   end
 
-  def test_press_reviews_are_keyboard_tabs
-    assert_includes LAYOUT, 'role="tablist"'
-    assert_includes LAYOUT, 'role="tabpanel"'
-    assert_includes HOME_SCRIPT, "ArrowRight"
-    assert_includes HOME_SCRIPT, "aria-selected"
+  def test_homepage_reuses_the_journal_and_links_back_to_the_shopping_guide
+    assert_includes LAYOUT, "head.html journal=true"
+    assert_includes LAYOUT, "journal-header.html home=true"
+    assert_includes LAYOUT, "journal-footer.html"
+    assert_includes LAYOUT, "post_url 2026-08-13-check-if-you-own-a-record-while-digging"
+    refute_includes LAYOUT, "VideoObject"
   end
 
   def test_homepage_copy_uses_the_current_brand_without_unverified_metrics
-    titles = CHAPTERS.map { |chapter| chapter.fetch("title") }
-    assert_includes titles, "Never buy the same record twice."
-    assert_includes LAYOUT, "What's new in My Vinyl+"
-    assert CHAPTERS.any? { |chapter| chapter.fetch("body").include?("millions of Discogs releases") }
+    assert_includes CHAPTERS.map { |chapter| chapter.fetch("id") }, "shop"
+    assert_includes LAYOUT, "What's new on iOS"
+    assert CHAPTERS.any? { |chapter| chapter.fetch("body").include?("Discogs") }
     refute_includes LAYOUT, "My Vinyls"
     refute_includes LAYOUT, "aggregateRating"
     refute_includes LAYOUT, "15M+"
@@ -67,13 +67,17 @@ class HomepageLayoutTest < Minitest::Test
     refute_includes ANIMATIONS, "IntersectionObserver"
   end
 
-  def test_seen_in_strip_follows_the_hero_and_links_every_logo
-    assert_operator LAYOUT.index("press-marquee.html"), :>, LAYOUT.index('class="home-hero"')
-    assert_includes PRESS_STRIP, "Seen in"
-    assert_includes PRESS_STRIP, 'href="{{ outlet.url }}" target="_blank" rel="noopener"'
-    assert_includes PRESS_STRIP, 'aria-hidden="true"'
-    assert_includes STYLES, "@keyframes press-marquee"
-    assert_match(/prefers-reduced-motion: reduce.*?\.press-strip__track.*?animation: none;/m, STYLES)
+  def test_both_stores_can_be_measured_by_placement
+    %w[hero chapters closing].each { |location| assert_includes LAYOUT, %(placement="#{location}") }
+    [BADGES, JOURNAL_CTA].each do |links|
+      %w[ios android].each { |platform| assert_match(/data-goatcounter-click="store-[^"]+-#{platform}"/, links) }
+    end
+  end
+
+  def test_sponsored_coverage_is_disclosed
+    assert PRESS.find { |outlet| outlet.fetch("name") == "iPhoneItalia" }.fetch("sponsored")
+    assert_includes LAYOUT, "{% if outlet.sponsored %}Sponsored article"
+    refute_includes LAYOUT, "press-marquee"
   end
 
   def test_press_outlets_have_logos_and_direct_links
@@ -89,7 +93,7 @@ class HomepageLayoutTest < Minitest::Test
 
   def test_homepage_faq_includes_the_discogs_comparison
     questions = FAQ.map { |item| item.fetch("question") }
-    assert_includes questions, "Why not just use Discogs?"
+    assert_includes questions, "Why use My Vinyl+ if I already use Discogs?"
     assert_includes LAYOUT, "site.data.home_faq"
   end
 end

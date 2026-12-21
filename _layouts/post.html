@@ -92,6 +92,9 @@
             <img class="reader-image" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" width="900" height="506" fetchpriority="high">
             {% endif %}
             <div class="article-content">{{ content }}</div>
+            {% if page.category == 'app-tips' %}
+                {% include journal-cta.html %}
+            {% endif %}
             {% if page.tags.size > 0 %}
             <div class="article-tags" aria-label="Article tags">
                 {% for tag in page.tags %}<span class="article-tag">#{{ tag | escape }}</span>{% endfor %}
@@ -128,7 +131,9 @@
             </div>
         </section>
         {% endif %}
-        {% include journal-cta.html %}
+        {% unless page.category == 'app-tips' %}
+            {% include journal-cta.html %}
+        {% endunless %}
     </main>
     {% include journal-footer.html %}
     <script src="{{ '/assets/js/blog.js' | relative_url }}" defer></script>
