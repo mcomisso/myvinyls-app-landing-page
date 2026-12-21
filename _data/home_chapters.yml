@@ -1,0 +1,25 @@
+# Homepage feature chapters. The pinned screen on desktop follows the chapter in view.
+- id: scan
+  label: Scan
+  title: Point. Scan. Done.
+  body: Barcode scanning adds a record in seconds, and tells you if it's already on your shelf.
+  image: assets/screens/my-vinyls-album-detail-vinyl-disc.webp
+  alt: My Vinyl+ app album detail page with spinning vinyl disc animation
+- id: shop
+  label: Shop
+  title: Never buy the same record twice.
+  body: Your whole collection, offline and searchable in the aisle of any record shop.
+  image: assets/screens/my-vinyls-collection-grid-view.webp
+  alt: My Vinyl+ iPhone app collection view showing vinyl record album grid
+- id: identify
+  label: Identify
+  title: The right pressing, first time.
+  body: Variants, credits and pressing details from millions of Discogs releases, laid out so you can actually compare them.
+  image: assets/screens/my-vinyls-release-detail-artwork.webp
+  alt: My Vinyl+ app release detail with album artwork and vinyl record
+- id: sync
+  label: Sync
+  title: Discogs, both ways.
+  body: Connect once. Changes flow back and forth automatically.
+  image: assets/screens/my-vinyls-album-detail-genres.webp
+  alt: My Vinyl+ app showing album details with genre tags

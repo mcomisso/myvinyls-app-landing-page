@@ -1321,53 +1321,464 @@ img {
 }
 
 // ============================================
-// HOMEPAGE SECTIONS
+// HOMEPAGE (product chapters)
 // ============================================
 
-.home-section {
-  padding: clamp(64px, 9vw, 112px) var(--space-lg);
+.home {
+  overflow-x: clip;
   background: var(--bg);
-
-  > .container {
-    padding: 0;
-  }
-}
-
-.home-heading {
-  max-width: 640px;
-  margin: 0 auto var(--space-3xl);
+  color: var(--text);
   text-align: center;
 
-  &--start {
-    margin: 0;
-    text-align: left;
+  h1,
+  h2 {
+    line-height: 1.04;
+    text-wrap: balance;
   }
 }
 
-.home-eyebrow {
+.store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+
+  &--center {
+    justify-content: center;
+  }
+
+  img {
+    display: block;
+    height: 48px;
+    width: auto;
+  }
+}
+
+.home-hero {
+  padding: 140px 20px 0;
+  overflow: hidden;
+
+  @media (max-width: 600px) {
+    padding-top: 112px;
+  }
+}
+
+.home-hero__eyebrow {
   margin-bottom: var(--space-sm);
-  font-size: 0.8125rem;
+  font-size: 1.3125rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
 }
 
-.home-title {
-  font-size: clamp(2rem, 4.5vw, 3rem);
+.home-hero__title {
+  margin-bottom: 20px;
+  font-size: clamp(3rem, 8vw, 6rem);
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  color: var(--text);
-  text-wrap: balance;
+  letter-spacing: -0.045em;
 }
 
-.home-lede {
-  margin-top: var(--space-md);
-  font-size: 1.0625rem;
-  line-height: 1.65;
+.home-hero__lede {
+  max-width: 30em;
+  margin: 0 auto var(--space-xl);
+  font-size: clamp(1.1875rem, 2vw, 1.5rem);
+  line-height: 1.4;
   color: var(--text-muted);
   text-wrap: pretty;
+}
+
+.home-hero__small {
+  margin-top: 14px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.home-stage {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  max-width: 1200px;
+  margin: 64px auto 0;
+
+  img {
+    display: block;
+    border-radius: 28px;
+  }
+
+  @media (max-width: 900px) {
+    margin-top: 48px;
+  }
+}
+
+.home-stage__main {
+  position: relative;
+  z-index: 1;
+  width: min(560px, 70vw);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.4);
+
+  @media (max-width: 900px) {
+    width: 100%;
+  }
+}
+
+.home-stage__side {
+  width: min(380px, 40vw);
+  margin-bottom: 40px;
+  opacity: 0.9;
+
+  &:first-child { margin-right: -80px; }
+  &:last-child { margin-left: -80px; }
+
+  .home-stage & {
+    @media (max-width: 900px) {
+      display: none;
+    }
+  }
+}
+
+.home .press-strip {
+  margin-top: 40px;
+  border: 0;
+}
+
+// ---------- Feature chapters ----------
+
+.home-chapters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  text-align: left;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    padding-block: 40px;
+  }
+}
+
+.home-chapters__media {
+  position: sticky;
+  top: 15vh;
+  display: grid;
+  place-items: center;
+  height: 70vh;
+
+  img {
+    grid-area: 1 / 1;
+    width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    border-radius: 32px;
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+
+    &.is-active {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    display: none;
+  }
+}
+
+.home-chapter {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 80vh;
+
+  h2 {
+    margin-bottom: 18px;
+    font-size: clamp(2.25rem, 4.5vw, 4rem);
+    letter-spacing: -0.035em;
+  }
+
+  @media (max-width: 900px) {
+    min-height: 0;
+    padding: 40px 0;
+  }
+}
+
+.home-chapter__inline {
+  display: none;
+
+  @media (max-width: 900px) {
+    display: block;
+    margin-bottom: var(--space-lg);
+    border-radius: 24px;
+  }
+}
+
+.home-chapter__no {
+  margin-bottom: var(--space-sm);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.home-chapter__body {
+  max-width: 22em;
+  font-size: 1.3125rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+// ---------- Shared section bits ----------
+
+.home-section-title {
+  margin-bottom: 40px;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  letter-spacing: -0.04em;
+}
+
+.home-press,
+.home-reviews,
+.home-faq {
+  padding: 100px 24px;
+
+  @media (max-width: 600px) {
+    padding-block: 72px;
+  }
+}
+
+.home a:not(.appstore-badge):not(.playstore-badge):not(.press-strip__link) {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+
+  &:hover {
+    text-decoration-color: var(--text-muted);
+  }
+}
+
+// ---------- Press reviews (tabs) ----------
+
+.home-press {
+  background: var(--bg-alt);
+}
+
+.home-press__tabs {
+  display: inline-flex;
+  gap: 6px;
+  margin-bottom: 48px;
+  padding: 6px;
+  border-radius: var(--radius-full);
+  background: var(--bg);
+
+  button {
+    display: flex;
+    align-items: center;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+
+    &[aria-selected="true"] {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+  }
+
+  .press-logo {
+    height: 22px;
+  }
+
+  @media (max-width: 480px) {
+    max-width: 100%;
+
+    button {
+      padding: 10px 14px;
+    }
+
+    .press-logo {
+      height: 17px;
+    }
+  }
+}
+
+.home-press__panel {
+  max-width: 900px;
+  margin: 0 auto;
+
+  q {
+    display: block;
+    font-size: clamp(1.75rem, 3.6vw, 3rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    quotes: "“" "”";
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 36em;
+    margin: 20px auto;
+    font-size: 1.1875rem;
+    color: var(--text-muted);
+  }
+
+  a {
+    font-size: 1.0625rem;
+  }
+}
+
+// ---------- App Store reviews (sideways row) ----------
+
+.home-reviews__row {
+  display: flex;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 0 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  list-style: none;
+  text-align: left;
+
+  &:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 4px;
+    border-radius: var(--radius-lg);
+  }
+
+  li {
+    flex: 0 0 min(340px, 80vw);
+    padding: var(--space-xl);
+    border-radius: 28px;
+    background: var(--bg-alt);
+    scroll-snap-align: start;
+  }
+
+  blockquote {
+    margin: 14px 0;
+    font-size: 1.1875rem;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+}
+
+.home-stars {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+// ---------- FAQ ----------
+
+.home-faq {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: left;
+
+  .home-section-title {
+    text-align: center;
+  }
+
+  details {
+    border-bottom: 1px solid var(--border);
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: 24px 0;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "+";
+      font-size: 1.75rem;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--text-muted);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    h3 {
+      font-size: 1.3125rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+  }
+
+  details[open] summary::after {
+    content: "–";
+  }
+
+  details > div {
+    padding-bottom: 24px;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+}
+
+.home-faq__more {
+  margin-top: var(--space-xl);
+  text-align: center;
+}
+
+// ---------- Final CTA ----------
+
+.home-cta {
+  padding: 100px 24px 140px;
+
+  > img {
+    display: block;
+    margin: 0 auto;
+    border-radius: 22px;
+  }
+
+  h2 {
+    max-width: 14em;
+    margin: var(--space-lg) auto var(--space-xl);
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    letter-spacing: -0.04em;
+  }
+}
+
+.home-cta__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 28px;
+  font-size: 1.0625rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-chapters__media img {
+    transition: none;
+  }
 }
 
 // ---------- Seen in (press marquee) ----------
@@ -1486,488 +1897,6 @@ img {
   }
 }
 
-// ---------- Why collectors use it ----------
-
-.value-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2xl);
-  list-style: none;
-
-  @media (max-width: 820px) {
-    grid-template-columns: 1fr;
-    gap: var(--space-xl);
-    max-width: 480px;
-    margin: 0 auto;
-  }
-}
-
-.value-item {
-  padding-top: var(--space-lg);
-  border-top: 1px solid var(--border);
-
-  h3 {
-    margin: var(--space-md) 0 var(--space-sm);
-    font-size: 1.1875rem;
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-    color: var(--text);
-  }
-
-  p {
-    color: var(--text-muted);
-    line-height: 1.6;
-  }
-}
-
-.value-item__icon {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-md);
-  background: var(--text);
-  color: var(--bg);
-  font-size: 1.05rem;
-}
-
-// ---------- Features ----------
-
-.home-features {
-  background: var(--surface);
-}
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2xl) var(--space-lg);
-  list-style: none;
-
-  @media (max-width: 900px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  // Phones: a swipeable rail instead of six full-width tiles.
-  @media (max-width: 560px) {
-    display: flex;
-    gap: var(--space-md);
-    margin: 0 calc(-1 * var(--space-lg));
-    padding: 0 var(--space-lg) var(--space-sm);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--space-lg);
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-
-    .feature-card {
-      flex: 0 0 78%;
-      scroll-snap-align: start;
-    }
-  }
-}
-
-.feature-card {
-  img {
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: var(--radius-lg);
-    margin-bottom: var(--space-lg);
-    transition: transform 0.3s ease;
-  }
-
-  &:hover img {
-    transform: translateY(-4px);
-  }
-
-  h3 {
-    margin-bottom: var(--space-xs);
-    font-size: 1.125rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--text);
-  }
-
-  p {
-    color: var(--text-muted);
-    line-height: 1.55;
-  }
-}
-
-.feature-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-sm);
-  margin-top: var(--space-3xl);
-  list-style: none;
-
-  li {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-sm);
-    padding: 10px 18px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-full);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--text);
-  }
-
-  i {
-    color: var(--text-muted);
-  }
-}
-
-// ---------- Reviews ----------
-
-.press-reviews {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-lg);
-  margin-bottom: var(--space-lg);
-  list-style: none;
-
-  @media (max-width: 760px) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.press-review__link {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  height: 100%;
-  padding: var(--space-xl);
-  border-radius: var(--radius-lg);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: var(--inverse-bg);
-  color: var(--inverse-text);
-  transition: background-color 0.2s ease, transform 0.2s ease;
-
-  &:hover {
-    color: var(--inverse-text);
-    background: var(--inverse-hover);
-    transform: translateY(-2px);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--text);
-    outline-offset: 3px;
-  }
-
-  .press-logo {
-    height: 26px;
-  }
-}
-
-.press-review__logo {
-  color: #fff;
-}
-
-.press-review__headline {
-  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  color: #fff;
-  quotes: "“" "”";
-  text-wrap: balance;
-}
-
-.press-review__summary {
-  color: var(--inverse-text);
-  opacity: 0.8;
-  line-height: 1.55;
-}
-
-.press-review__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-xs) var(--space-sm);
-  margin-top: auto;
-  padding-top: var(--space-md);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 0.875rem;
-  color: var(--inverse-text);
-}
-
-.press-review__cta {
-  margin-left: auto;
-  font-weight: 600;
-  color: #fff;
-
-  i {
-    margin-left: 4px;
-    font-size: 0.75rem;
-  }
-}
-
-.user-reviews {
-  columns: 3 280px;
-  column-gap: var(--space-lg);
-
-  // Phones: swipe through reviews rather than scrolling past all of them.
-  @media (max-width: 560px) {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-md);
-    margin: 0 calc(-1 * var(--space-lg));
-    padding: 0 var(--space-lg) var(--space-sm);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--space-lg);
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-
-    .user-review {
-      flex: 0 0 84%;
-      margin: 0;
-      scroll-snap-align: start;
-    }
-  }
-}
-
-.user-review {
-  break-inside: avoid;
-  margin: 0 0 var(--space-lg);
-  padding: var(--space-xl);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-}
-
-.user-review__stars {
-  display: flex;
-  gap: 2px;
-  margin-bottom: var(--space-md);
-  font-size: 0.8rem;
-  color: var(--text);
-}
-
-.user-review__text {
-  margin-bottom: var(--space-lg);
-  font-size: 1rem;
-  line-height: 1.65;
-  color: var(--text);
-}
-
-.user-review__author {
-  display: flex;
-  flex-direction: column;
-  font-size: 0.875rem;
-}
-
-.user-review__name {
-  font-weight: 600;
-  color: var(--text);
-}
-
-.user-review__detail {
-  color: var(--text-muted);
-}
-
-// ---------- FAQ ----------
-
-.home-faq {
-  background: var(--surface);
-}
-
-.home-faq__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  gap: var(--space-3xl);
-  align-items: start;
-
-  @media (max-width: 860px) {
-    grid-template-columns: 1fr;
-    gap: var(--space-xl);
-  }
-}
-
-.faq-list {
-  border-top: 1px solid var(--border);
-}
-
-.faq-entry {
-  border-bottom: 1px solid var(--border);
-
-  summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-lg);
-    padding: var(--space-lg) 0;
-    cursor: pointer;
-    list-style: none;
-
-    &::-webkit-details-marker {
-      display: none;
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--text);
-      outline-offset: 4px;
-      border-radius: var(--radius-sm);
-    }
-
-    h3 {
-      font-size: 1.0625rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      color: var(--text);
-    }
-  }
-
-  &[open] .faq-entry__marker::after {
-    transform: rotate(90deg) scaleX(0);
-  }
-}
-
-.faq-entry__marker {
-  position: relative;
-  flex: none;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-full);
-  background: var(--bg-alt);
-
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 12px;
-    height: 2px;
-    margin: -1px 0 0 -6px;
-    border-radius: 1px;
-    background: var(--text);
-    transition: transform 0.2s ease;
-  }
-
-  &::after {
-    transform: rotate(90deg);
-  }
-}
-
-.faq-entry__answer {
-  padding: 0 var(--space-3xl) var(--space-lg) 0;
-  color: var(--text-muted);
-  line-height: 1.65;
-
-  a {
-    color: var(--text);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  @media (max-width: 600px) {
-    padding-right: 0;
-  }
-}
-
-// ---------- Final CTA ----------
-
-.home-cta {
-  padding: var(--space-2xl) var(--space-lg) clamp(64px, 9vw, 112px);
-  background: var(--surface);
-}
-
-.home-cta__panel {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: clamp(48px, 7vw, 88px) var(--space-xl);
-  border-radius: var(--radius-xl);
-  background: var(--inverse-bg);
-  color: var(--inverse-text);
-  text-align: center;
-
-  h2 {
-    max-width: 640px;
-    margin: var(--space-lg) auto var(--space-md);
-    font-size: clamp(2rem, 4.5vw, 3rem);
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.035em;
-    color: #fff;
-    text-wrap: balance;
-  }
-
-  > p {
-    max-width: 520px;
-    margin: 0 auto var(--space-xl);
-    font-size: 1.0625rem;
-    line-height: 1.65;
-    opacity: 0.82;
-  }
-}
-
-.home-cta__icon {
-  margin: 0 auto;
-  border-radius: 18px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-}
-
-.cta-buttons {
-  display: flex;
-  justify-content: center;
-  gap: var(--space-md);
-  flex-wrap: wrap;
-}
-
-.home-cta__guarantees {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-sm) var(--space-xl);
-  margin-top: var(--space-xl);
-  list-style: none;
-  font-size: 0.9375rem;
-
-  li {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-sm);
-  }
-
-  i {
-    opacity: 0.7;
-  }
-}
-
-.home-cta__links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-sm) var(--space-xl);
-  margin-top: var(--space-xl);
-  padding-top: var(--space-lg);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 0.9375rem;
-
-  a {
-    color: #fff;
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: rgba(255, 255, 255, 0.4);
-    text-underline-offset: 3px;
-
-    &:hover {
-      color: #fff;
-      text-decoration-color: #fff;
-    }
-  }
-}
 // ============================================
 // FOOTER
 // ============================================
@@ -3793,8 +3722,6 @@ img {
     scroll-behavior: auto !important;
   }
 
-  .feature-card:hover img,
-  .press-review__link:hover,
   .blog-card:hover,
   .nav-download-btn:hover,
   .appstore-badge:hover,

@@ -6,154 +6,92 @@
     <body>
         {% include header.html %}
 
-        <main id="main-content" tabindex="-1">
-            <!-- Hero Section -->
-            {% include beta-organizer.html
-                prototype_label="Built for record collectors"
-                badge_icon="fab fa-apple"
-                heading="Your vinyl records, wherever you are."
-                description="Track, scan, and browse your collection. Sync with Discogs, check what you own while shopping, and find the right pressing faster."
-                show_actions=true
-                supporting_copy="Free to download. One-time unlock available."
-                instruction="Hover over a record to scan it into the app."
-                instruction_icon="fas fa-arrow-pointer"
-                cursor_scanner=true
-                success_label="Added to collection"
-                error_message="We couldn’t load the records. Try again in a moment."
-                mobile_video=true
-            %}
+        <main id="main-content" class="home" tabindex="-1">
+            <!-- Hero -->
+            <section class="home-hero" aria-labelledby="home-title">
+                <p class="home-hero__eyebrow">My Vinyl+</p>
+                <h1 class="home-hero__title" id="home-title">Your collection.<br>Precisely.</h1>
+                <p class="home-hero__lede">The calm, fast way to know what you own, on iPhone, iPad and Android. Synced with Discogs.</p>
+                {% include store-badges.html class="store-badges--center" %}
+                <p class="home-hero__small">Free to download. One-time unlock available.</p>
+                <div class="home-stage" aria-hidden="true">
+                    <img class="home-stage__side" src="{{ 'assets/screens/my-vinyls-collection-grid-view.webp' | relative_url }}" alt="" width="800" height="800">
+                    <img class="home-stage__main" src="{{ 'assets/screens/my-vinyls-album-artwork-display.webp' | relative_url }}" alt="" width="800" height="800" fetchpriority="high">
+                    <img class="home-stage__side" src="{{ 'assets/screens/my-vinyls-artist-profile.webp' | relative_url }}" alt="" width="800" height="800">
+                </div>
+            </section>
 
             <!-- Press: Seen in -->
             {% include press-marquee.html %}
 
-            <!-- Why collectors use it -->
-            <section class="home-section home-values" aria-labelledby="values-title">
-                <div class="container">
-                    <div class="home-heading">
-                        <p class="home-eyebrow">Why collectors use it</p>
-                        <h2 class="home-title" id="values-title">Made for record shopping, not just cataloging</h2>
-                        <p class="home-lede">Check what you own while shopping, identify the right pressing, and choose
-                            what to play next. For collecting guides and record-care tips, read
-                            <a href="{{ '/blog/' | relative_url }}" class="contextual-link">The Vinyl Journal</a>.</p>
-                    </div>
-
-                    <ul class="value-list">
-                        <li class="value-item">
-                            <span class="value-item__icon"><i class="fas fa-check" aria-hidden="true"></i></span>
-                            <h3>Avoid buying the same record twice</h3>
-                            <p>Check your collection in seconds while crate digging, at fairs, or in the shop.</p>
-                        </li>
-                        <li class="value-item">
-                            <span class="value-item__icon"><i class="fas fa-compact-disc" aria-hidden="true"></i></span>
-                            <h3>Find the right release faster</h3>
-                            <p>Compare versions, variants, and pressing details without the usual Discogs friction.</p>
-                        </li>
-                        <li class="value-item">
-                            <span class="value-item__icon"><i class="fas fa-record-vinyl" aria-hidden="true"></i></span>
-                            <h3>Enjoy your collection more</h3>
-                            <p>Browse, revisit, and rediscover the records you already own, whether you're choosing
-                                tonight's album or browsing your shelves.</p>
-                        </li>
-                    </ul>
+            <!-- Feature chapters: the pinned screen follows the chapter in view -->
+            <section class="home-chapters" id="features" aria-label="Features" data-chapters>
+                <div class="home-chapters__media" aria-hidden="true">
+                    {% for chapter in site.data.home_chapters %}
+                    <img data-chapter-shot="{{ chapter.id }}"{% if forloop.first %} class="is-active"{% endif %} src="{{ chapter.image | relative_url }}" alt="" width="800" height="800" loading="lazy">
+                    {% endfor %}
+                </div>
+                <div class="home-chapters__text">
+                    {% for chapter in site.data.home_chapters %}
+                    <article class="home-chapter" data-chapter="{{ chapter.id }}">
+                        <img class="home-chapter__inline" src="{{ chapter.image | relative_url }}" alt="{{ chapter.alt }}" width="800" height="800" loading="lazy">
+                        <p class="home-chapter__no">{{ forloop.index | prepend: '0' | slice: -2, 2 }} · {{ chapter.label }}</p>
+                        <h2>{{ chapter.title }}</h2>
+                        <p class="home-chapter__body">{{ chapter.body }}</p>
+                    </article>
+                    {% endfor %}
                 </div>
             </section>
 
-            <!-- Features -->
-            {% include features.html %}
-
-            <!-- Reviews: press and App Store -->
-            <section class="home-section home-reviews" id="reviews" aria-labelledby="reviews-title">
-                <div class="container">
-                    <div class="home-heading">
-                        <p class="home-eyebrow">Reviews</p>
-                        <h2 class="home-title" id="reviews-title">Trusted by collectors and the press</h2>
-                    </div>
-
-                    <ul class="press-reviews">
-                        {% for outlet in site.data.press %}
-                        <li class="press-review">
-                            <a class="press-review__link" href="{{ outlet.url }}" target="_blank" rel="noopener">
-                                <span class="press-review__logo">{% include press-logos/{{ outlet.logo }} %}<span class="sr-only">{{ outlet.name }}</span></span>
-                                <q class="press-review__headline" lang="{{ outlet.lang }}">{{ outlet.headline }}</q>
-                                <span class="press-review__summary">{{ outlet.summary }}</span>
-                                <span class="press-review__meta">
-                                    <time datetime="{{ outlet.date | date: '%Y-%m-%d' }}">{{ outlet.date | date: '%-d %B %Y' }}</time>
-                                    · In {{ outlet.language }}
-                                    <span class="press-review__cta">Read the review <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
-                                </span>
-                            </a>
-                        </li>
-                        {% endfor %}
-                    </ul>
-
-                    <div class="user-reviews">
-                        {% assign reviews = site.data.app_reviews %}
-                        {% for review in reviews %}
-                        <figure class="user-review">
-                            <div class="user-review__stars" role="img" aria-label="5 out of 5 stars">
-                                <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-                            </div>
-                            <blockquote class="user-review__text">“{{ review.text }}”</blockquote>
-                            <figcaption class="user-review__author">
-                                <span class="user-review__name">{{ review.author }}</span>
-                                <span class="user-review__detail">App Store · {{ review.country }}</span>
-                            </figcaption>
-                        </figure>
-                        {% endfor %}
-                    </div>
+            <!-- Press reviews -->
+            <section class="home-press" aria-labelledby="press-title" data-press-tabs>
+                <h2 class="home-section-title" id="press-title">In the press.</h2>
+                <div class="home-press__tabs" role="tablist" aria-label="Press reviews">
+                    {% for outlet in site.data.press %}
+                    <button type="button" role="tab" id="press-tab-{{ forloop.index }}" aria-controls="press-panel-{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %} data-press-tab>{% include press-logos/{{ outlet.logo }} %}<span class="sr-only">{{ outlet.name }}</span></button>
+                    {% endfor %}
                 </div>
+                {% for outlet in site.data.press %}
+                <div class="home-press__panel" role="tabpanel" id="press-panel-{{ forloop.index }}" aria-labelledby="press-tab-{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}>
+                    <q lang="{{ outlet.lang }}">{{ outlet.headline }}</q>
+                    <p>{{ outlet.summary }}</p>
+                    <a href="{{ outlet.url }}" target="_blank" rel="noopener">Read the review on {{ outlet.name }} ({{ outlet.language }}) <span aria-hidden="true">↗</span></a>
+                </div>
+                {% endfor %}
+            </section>
+
+            <!-- App Store reviews -->
+            <section class="home-reviews" aria-labelledby="reviews-title">
+                <h2 class="home-section-title" id="reviews-title">Loved on the App Store.</h2>
+                <ul class="home-reviews__row" tabindex="0" aria-label="App Store reviews, scroll sideways">
+                    {% for review in site.data.app_reviews %}
+                    <li>
+                        <span class="home-stars" role="img" aria-label="5 out of 5 stars"><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i></span>
+                        <blockquote>{{ review.text }}</blockquote>
+                        <p>{{ review.author }}, {{ review.country }}</p>
+                    </li>
+                    {% endfor %}
+                </ul>
             </section>
 
             <!-- FAQ (includes the Discogs comparison) -->
-            <section class="home-section home-faq" id="faq" aria-labelledby="faq-title">
-                <div class="container home-faq__inner">
-                    <div class="home-heading home-heading--start">
-                        <p class="home-eyebrow">FAQ</p>
-                        <h2 class="home-title" id="faq-title">Common questions</h2>
-                        <p class="home-lede">More answers in the <a href="{{ '/faq/' | relative_url }}" class="contextual-link">full FAQ</a>.</p>
-                    </div>
-
-                    <div class="faq-list">
-                        {% for item in site.data.home_faq %}
-                        <details class="faq-entry"{% if forloop.first %} open{% endif %}>
-                            <summary><h3>{{ item.question }}</h3><span class="faq-entry__marker" aria-hidden="true"></span></summary>
-                            <div class="faq-entry__answer">{{ item.answer | markdownify }}</div>
-                        </details>
-                        {% endfor %}
-                    </div>
-                </div>
+            <section class="home-faq" id="faq" aria-labelledby="faq-title">
+                <h2 class="home-section-title" id="faq-title">Questions? Answers.</h2>
+                {% for item in site.data.home_faq %}
+                <details>
+                    <summary><h3>{{ item.question }}</h3></summary>
+                    <div>{{ item.answer | markdownify }}</div>
+                </details>
+                {% endfor %}
+                <p class="home-faq__more"><a href="{{ '/faq/' | relative_url }}">See the full FAQ <span aria-hidden="true">›</span></a></p>
             </section>
 
             <!-- Final CTA: iPhone, iPad and Android -->
             <section class="home-cta" id="android-beta" aria-labelledby="cta-title">
-                <div class="home-cta__panel">
-                    <img class="home-cta__icon" src="{{ site.app_icon | relative_url }}" alt="" width="72" height="72" loading="lazy">
-                    <h2 id="cta-title">Take your collection record shopping.</h2>
-                    <p>Download My Vinyl+ from the App Store or Google Play to track what you own, check duplicates fast,
-                        and enjoy your collection more.</p>
-
-                    <div class="cta-buttons">
-                        <a href="{{ site.appstore_link }}" class="appstore-badge large" target="_blank" rel="noopener">
-                            <img src="{{ 'assets/appstore.png' | relative_url }}" alt="Download on the App Store"
-                                width="164" height="56" loading="lazy">
-                        </a>
-                        <a href="{{ site.playstore_link }}" class="playstore-badge large" target="_blank" rel="noopener"
-                            aria-label="Download My Vinyl+ for Android on Google Play">
-                            <img src="{{ 'assets/playstore.png' | relative_url }}" alt="" width="190" height="56" loading="lazy">
-                        </a>
-                    </div>
-
-                    <ul class="home-cta__guarantees">
-                        <li><i class="fas fa-download" aria-hidden="true"></i>Free to download</li>
-                        <li><i class="fas fa-tag" aria-hidden="true"></i>One-time unlock available</li>
-                        <li><i class="fas fa-arrows-rotate" aria-hidden="true"></i>Syncs with Discogs</li>
-                    </ul>
-
-                    <p class="home-cta__links">
-                        <a href="{{ '/changelog/' | relative_url }}">What's new in My Vinyl+</a>
-                        <a href="{{ '/changelog/android/' | relative_url }}">What’s new on Android</a>
-                    </p>
-                </div>
+                <img src="{{ site.app_icon | relative_url }}" alt="" width="96" height="96" loading="lazy">
+                <h2 id="cta-title">Take your collection record shopping.</h2>
+                {% include store-badges.html class="store-badges--center" lazy=true %}
+                <p class="home-cta__links"><a href="{{ '/changelog/' | relative_url }}">What's new in My Vinyl+ <span aria-hidden="true">›</span></a><a href="{{ '/changelog/android/' | relative_url }}">What’s new on Android <span aria-hidden="true">›</span></a></p>
             </section>
         </main>
 
@@ -256,7 +194,7 @@
         </script>
 
         <script src="{{ '/assets/js/animations.js' | relative_url }}" defer></script>
-        <script src="{{ '/assets/js/record-organizer.js' | relative_url }}" defer></script>
+        <script src="{{ '/assets/js/home.js' | relative_url }}" defer></script>
     </body>
 
 </html>
