@@ -139,7 +139,8 @@ class ChangelogPlatformTest(unittest.TestCase):
                     self.assertTrue(name.strip(), str(path))
                     self.assertNotRegex(name.lower(), r'beta|testing|opt.in', str(path))
                     self.assertNotRegex(link['text'].lower(), r'\bbeta\b', str(path))
-        self.assertGreaterEqual(count, 5)
+        # Homepage hero + final CTA, plus the shared layouts that link to Google Play.
+        self.assertGreaterEqual(count, 4)
         for path in ['_layouts/default.html', '_includes/beta-organizer.html']:
             self.assertNotIn('class="beta-stamp"', source(path))
         config = source('_config.yml')
