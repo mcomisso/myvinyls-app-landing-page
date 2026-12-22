@@ -1,20 +1,23 @@
-/* Reuse the Journal type, colours, grid, navigation and footer. */
+@import url('../fonts/home/fonts.css');
+
+/* Reuse the Journal colours, grid, navigation and footer, with a modern sans in place of its serif type. */
+.home-page { --serif:'Inter Tight','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-feature-settings:'cv11','ss03'; }
 .home-page .journal-header { position:sticky; top:0; z-index:2; background:var(--paper); }
 .home-page .journal-app-link { display:inline-flex; align-items:center; min-height:44px; }
 .home-page :is(main, section, a, summary) { scroll-margin-top:104px; }
-.home h1, .home h2 { font:400 clamp(34px,3.6vw,54px)/1.1 var(--serif); letter-spacing:-.035em; }
+.home h1, .home h2 { font:650 clamp(32px,3.4vw,50px)/1.08 var(--serif); letter-spacing:-.025em; text-wrap:balance; }
 .home .journal-cta h2 { font-size:32px; }
 .home-hero { display:grid; grid-template-columns:1fr 1fr; align-items:center; background:var(--panel); margin-top:38px; }
 .home-copy { padding:clamp(26px,4vw,60px); }
 .home-hero > img { width:100%; }
-.home .home-copy h1 { margin-top:20px; font-size:clamp(42px,5.25vw,76px); line-height:1.04; }
+.home .home-copy h1 { margin-top:20px; font-size:clamp(40px,5vw,72px); font-weight:700; line-height:1.02; letter-spacing:-.03em; }
 .home-lede, .home-chapter__body { font-size:clamp(17px,1.4vw,21px); color:var(--muted); margin-top:22px; max-width:44ch; text-wrap:pretty; }
 .store-badges { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:32px; }
 .store-badges img { width:auto; height:48px; border-radius:6px; box-shadow:0 0 0 1px var(--line); }
 .home-price { color:var(--muted); font-size:14px; margin-top:12px; }
 
 .home-quote { display:flex; justify-content:space-between; align-items:center; gap:32px; margin:42px 0 0; padding:30px 0; border-block:1px solid var(--line); }
-.home-quote blockquote { max-width:65ch; margin:0; font:400 clamp(22px,2vw,30px)/1.3 var(--serif); letter-spacing:-.02em; }
+.home-quote blockquote { max-width:65ch; margin:0; font:500 clamp(20px,1.8vw,26px)/1.35 var(--serif); letter-spacing:-.02em; }
 .home-quote figcaption { flex:none; font-size:14px; color:var(--muted); }
 
 /* Inline screens are the default, including when JavaScript is unavailable. */
