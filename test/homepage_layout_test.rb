@@ -18,7 +18,7 @@ class HomepageLayoutTest < Minitest::Test
 
   def test_homepage_leads_with_the_product_chapters_hero
     assert_includes LAYOUT, 'class="home-hero"'
-    assert_includes LAYOUT, "<span>Same cover.</span> <span>Different pressing.</span>"
+    assert_includes LAYOUT, "<span>Know</span> <span>your vinyl.</span>"
     assert_includes LAYOUT, "Free to download. Optional Platinum upgrade."
     assert_includes LAYOUT, "store-badges.html"
     assert_includes LAYOUT, "assets/js/home.js"
