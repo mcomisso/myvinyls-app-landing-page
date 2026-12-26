@@ -23,273 +23,114 @@
                 mobile_video=true
             %}
 
-            <!-- Problem / Value Prop Section -->
-            <section class="features-section">
+            <!-- Press: Seen in -->
+            {% include press-marquee.html %}
+
+            <!-- Why collectors use it -->
+            <section class="home-section home-values" aria-labelledby="values-title">
                 <div class="container">
-                    <div class="section-header">
-                        <span class="section-tag">Why collectors use it</span>
-                        <h2 class="section-title">Made for record shopping, not just cataloging</h2>
-                        <p class="section-subtitle">Use My Vinyl+ to check what you own while shopping, identify the
-                            right pressing, and choose what to play next. For collecting guides and record-care tips,
-                            read <a href="{{ '/blog/' | relative_url }}"
-                                class="contextual-link">The Vinyl Journal</a>.</p>
+                    <div class="home-heading">
+                        <p class="home-eyebrow">Why collectors use it</p>
+                        <h2 class="home-title" id="values-title">Made for record shopping, not just cataloging</h2>
+                        <p class="home-lede">Check what you own while shopping, identify the right pressing, and choose
+                            what to play next. For collecting guides and record-care tips, read
+                            <a href="{{ '/blog/' | relative_url }}" class="contextual-link">The Vinyl Journal</a>.</p>
                     </div>
 
-                    <div class="bento-grid">
-                        <div class="bento-card accent">
-                            <div class="bento-content centered">
-                                <i class="fas fa-check-circle" aria-hidden="true"></i>
-                                <h3>Avoid buying the same record twice</h3>
-                                <p>Check your collection in seconds while crate digging, at fairs, or in the shop.</p>
-                            </div>
-                        </div>
-
-                        <div class="bento-card accent">
-                            <div class="bento-content centered">
-                                <i class="fas fa-compact-disc" aria-hidden="true"></i>
-                                <h3>Find the right release faster</h3>
-                                <p>Compare versions, variants, and pressing details without the usual Discogs friction.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="bento-card accent">
-                            <div class="bento-content centered">
-                                <i class="fas fa-record-vinyl" aria-hidden="true"></i>
-                                <h3>Enjoy your collection more</h3>
-                                <p>Browse, revisit, and rediscover the records you already own, whether you're choosing
-                                    tonight's album or browsing your shelves.</p>
-                            </div>
-                        </div>
-                    </div>
+                    <ul class="value-list">
+                        <li class="value-item">
+                            <span class="value-item__icon"><i class="fas fa-check" aria-hidden="true"></i></span>
+                            <h3>Avoid buying the same record twice</h3>
+                            <p>Check your collection in seconds while crate digging, at fairs, or in the shop.</p>
+                        </li>
+                        <li class="value-item">
+                            <span class="value-item__icon"><i class="fas fa-compact-disc" aria-hidden="true"></i></span>
+                            <h3>Find the right release faster</h3>
+                            <p>Compare versions, variants, and pressing details without the usual Discogs friction.</p>
+                        </li>
+                        <li class="value-item">
+                            <span class="value-item__icon"><i class="fas fa-record-vinyl" aria-hidden="true"></i></span>
+                            <h3>Enjoy your collection more</h3>
+                            <p>Browse, revisit, and rediscover the records you already own, whether you're choosing
+                                tonight's album or browsing your shelves.</p>
+                        </li>
+                    </ul>
                 </div>
             </section>
 
-            <!-- App Gallery Section -->
-            <section class="app-gallery">
-                <div class="gallery-header">
-                    <h2>A better way to browse your collection</h2>
-                    <p>Fast enough for the record shop, polished enough to enjoy at home.</p>
-                </div>
-                <div class="gallery-grid">
-                    <!-- <div class="gallery-item">
-                    <img src="{{ 'assets/screens/my-vinyls-collection-grid-view.webp' | relative_url }}" alt="My Vinyl+ iPhone app collection view showing vinyl record album grid" width="390" height="844" loading="eager" fetchpriority="high">
-                </div> -->
-                    <div class="gallery-item">
-                        <img src="{{ 'assets/screens/my-vinyls-album-detail-vinyl-disc.webp' | relative_url }}"
-                            alt="My Vinyl+ app album detail page with spinning vinyl disc animation" width="390"
-                            height="844" loading="lazy">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="{{ 'assets/screens/my-vinyls-album-detail-genres.webp' | relative_url }}"
-                            alt="My Vinyl+ app showing album details with genre tags" width="390" height="844"
-                            loading="lazy">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="{{ 'assets/screens/my-vinyls-artist-profile.webp' | relative_url }}"
-                            alt="My Vinyl+ app artist profile page with biography" width="390" height="844"
-                            loading="lazy">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="{{ 'assets/screens/my-vinyls-release-detail-artwork.webp' | relative_url }}"
-                            alt="My Vinyl+ app release detail with album artwork and vinyl record" width="390"
-                            height="844" loading="lazy">
-                    </div>
-                    <!-- <div class="gallery-item">
-                    <img src="{{ 'assets/screens/my-vinyls-wantlist-album-view.webp' | relative_url }}" alt="My Vinyl+ app album view with wantlist and collection options" width="390" height="844" loading="lazy">
-                </div> -->
-                    <div class="gallery-item">
-                        <img src="{{ 'assets/screens/my-vinyls-album-release-info.webp' | relative_url }}"
-                            alt="My Vinyl+ app album page showing genre tags and release info" width="390" height="844"
-                            loading="lazy">
-                    </div>
-                    <div class="gallery-item">
-                        <img src="{{ 'assets/screens/my-vinyls-album-artwork-display.webp' | relative_url }}"
-                            alt="My Vinyl+ app showcasing album artwork with vinyl record detail" width="390"
-                            height="844" loading="lazy">
-                    </div>
-                    <!-- <div class="gallery-item">
-                    <img src="{{ 'assets/screens/my-vinyls-album-images-gallery.webp' | relative_url }}" alt="My Vinyl+ app album page with image gallery and release details" width="390" height="844" loading="lazy">
-                </div> -->
-                </div>
-            </section>
-            <!-- Features Section -->
+            <!-- Features -->
             {% include features.html %}
 
-            <!-- Testimonials Section -->
-            <section class="testimonials-section">
+            <!-- Reviews: press and App Store -->
+            <section class="home-section home-reviews" id="reviews" aria-labelledby="reviews-title">
                 <div class="container">
-                    <div class="section-header">
-                        <span class="section-tag">Reviews</span>
-                        <h2 class="section-title">Trusted by collectors</h2>
+                    <div class="home-heading">
+                        <p class="home-eyebrow">Reviews</p>
+                        <h2 class="home-title" id="reviews-title">Trusted by collectors and the press</h2>
                     </div>
 
-                    <div class="testimonials-grid">
-                        <div class="testimonial-card featured">
-                            <div class="testimonial-stars">
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                            </div>
-                            <p class="testimonial-text">"The app I wanted to build for years. Search results are much
-                                more helpful than on Discogs, it's much easier to identify the correct release. The app
-                                is great!"</p>
-                            <div class="testimonial-author">
-                                <div class="author-avatar">S</div>
-                                <div class="author-info">
-                                    <span class="author-name">sneakinHysteria</span>
-                                    <span class="author-detail">App Store Review · Netherlands</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="testimonial-card">
-                            <div class="testimonial-stars">
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                            </div>
-                            <p class="testimonial-text">"I really love this app and use it all the time. You can scan
-                                the vinyls directly to your collection but it's also easy to choose which variant you
-                                have. There are cute fun features like every day it shows you a random vinyl from your
-                                collection. I highly recommend it!"</p>
-                            <div class="testimonial-author">
-                                <div class="author-avatar">AD</div>
-                                <div class="author-info">
-                                    <span class="author-name">Agathe_D</span>
-                                    <span class="author-detail">App Store Review · France</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="testimonial-card">
-                            <div class="testimonial-stars">
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                            </div>
-                            <p class="testimonial-text">"Simple and easy to use, and pretty nice to keep on my phone for
-                                whenever I want to keep track of the records I want and of those I have. Needed
-                                something like this in my life. Thanks for the wonderful app!"</p>
-                            <div class="testimonial-author">
-                                <div class="author-avatar">N</div>
-                                <div class="author-info">
-                                    <span class="author-name">Ninana2006</span>
-                                    <span class="author-detail">App Store Review · Portugal</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="testimonial-card">
-                            <div class="testimonial-stars">
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                            </div>
-                            <p class="testimonial-text">"You can feel that a lot of time and thought went into the
-                                design of this app. There are so many interesting features, I'm having a great time just
-                                exploring. Thank you for making this!"</p>
-                            <div class="testimonial-author">
-                                <div class="author-avatar">TN</div>
-                                <div class="author-info">
-                                    <span class="author-name">TomorowNvrKnows</span>
-                                    <span class="author-detail">App Store Review · USA</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="testimonial-card">
-                            <div class="testimonial-stars">
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                            </div>
-                            <p class="testimonial-text">"Beautiful vinyl collection app, well thought out, lovely
-                                design. Highly recommended!"</p>
-                            <div class="testimonial-author">
-                                <div class="author-avatar">I</div>
-                                <div class="author-info">
-                                    <span class="author-name">Ixchel_UK</span>
-                                    <span class="author-detail">App Store Review · UK</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Discogs Comparison Section -->
-            <section class="faq-section">
-                <div class="container">
-                    <div class="section-header">
-                        <span class="section-tag">Why My Vinyl+</span>
-                        <h2 class="section-title">Why not just use Discogs?</h2>
-                    </div>
-
-                    <div class="faq-grid">
-                        <div class="faq-item">
-                            <h3>Discogs is powerful. My Vinyl+ is faster day to day.</h3>
-                            <p>Discogs gives you the database. My Vinyl+ gives you a cleaner mobile experience for
-                                checking your collection, finding the right release, and using your data in real life.
-                            </p>
-                        </div>
-                        <div class="faq-item">
-                            <h3>Built for shopping and browsing</h3>
-                            <p>When you're in a record shop, speed matters. My Vinyl+ helps you check what you own and
-                                compare releases without the usual friction.</p>
-                        </div>
-                        <div class="faq-item">
-                            <h3>More enjoyable to live with</h3>
-                            <p>Beyond cataloging, it makes your collection easier to browse, revisit, and enjoy on a
-                                daily basis.</p>
-                        </div>
-                        <div class="faq-item">
-                            <h3>Still syncs with Discogs</h3>
-                            <p>You keep the Discogs connection and data depth, but get an experience built for
-                                collectors on the go.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Android Download Section -->
-            <section class="android-beta-section" id="android-beta">
-                <div class="container">
-                    <div class="android-beta-card">
-                        <div class="android-beta-copy">
-                            <span class="section-tag">Available on Android</span>
-                            <h2>Your collection, on Android.</h2>
-                            <p>Download My Vinyl+ from Google Play to keep your record collection close. Follow the latest Android features, improvements, and fixes in the release notes.</p>
-                        </div>
-                        <div class="android-beta-action">
-                            <a href="{{ site.playstore_link }}" class="playstore-badge large" target="_blank" rel="noopener"
-                                aria-label="Download My Vinyl+ for Android on Google Play">
-                                <img src="{{ 'assets/playstore.png' | relative_url }}" alt="" width="190" height="56" loading="lazy">
+                    <ul class="press-reviews">
+                        {% for outlet in site.data.press %}
+                        <li class="press-review">
+                            <a class="press-review__link" href="{{ outlet.url }}" target="_blank" rel="noopener">
+                                <span class="press-review__logo">{% include press-logos/{{ outlet.logo }} %}<span class="sr-only">{{ outlet.name }}</span></span>
+                                <q class="press-review__headline" lang="{{ outlet.lang }}">{{ outlet.headline }}</q>
+                                <span class="press-review__summary">{{ outlet.summary }}</span>
+                                <span class="press-review__meta">
+                                    <time datetime="{{ outlet.date | date: '%Y-%m-%d' }}">{{ outlet.date | date: '%-d %B %Y' }}</time>
+                                    · In {{ outlet.language }}
+                                    <span class="press-review__cta">Read the review <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                                </span>
                             </a>
-                            <p><a href="{{ '/changelog/android/' | relative_url }}" class="contextual-link">What’s new on Android</a></p>
-                        </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+
+                    <div class="user-reviews">
+                        {% assign reviews = site.data.app_reviews %}
+                        {% for review in reviews %}
+                        <figure class="user-review">
+                            <div class="user-review__stars" role="img" aria-label="5 out of 5 stars">
+                                <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+                            </div>
+                            <blockquote class="user-review__text">“{{ review.text }}”</blockquote>
+                            <figcaption class="user-review__author">
+                                <span class="user-review__name">{{ review.author }}</span>
+                                <span class="user-review__detail">App Store · {{ review.country }}</span>
+                            </figcaption>
+                        </figure>
+                        {% endfor %}
                     </div>
                 </div>
             </section>
 
-            <!-- Final CTA Section -->
-            <section class="cta-section">
-                <div class="cta-content">
-                    <span class="section-tag">Get Started</span>
-                    <h2>Take your collection record shopping.</h2>
-                    <p>Use My Vinyl+ to track what you own, check duplicates fast, and enjoy your collection more. See
-                        <a href="{{ '/changelog/' | relative_url }}" class="contextual-link">what's new in My Vinyl+</a>
-                        before you download.</p>
+            <!-- FAQ (includes the Discogs comparison) -->
+            <section class="home-section home-faq" id="faq" aria-labelledby="faq-title">
+                <div class="container home-faq__inner">
+                    <div class="home-heading home-heading--start">
+                        <p class="home-eyebrow">FAQ</p>
+                        <h2 class="home-title" id="faq-title">Common questions</h2>
+                        <p class="home-lede">More answers in the <a href="{{ '/faq/' | relative_url }}" class="contextual-link">full FAQ</a>.</p>
+                    </div>
+
+                    <div class="faq-list">
+                        {% for item in site.data.home_faq %}
+                        <details class="faq-entry"{% if forloop.first %} open{% endif %}>
+                            <summary><h3>{{ item.question }}</h3><span class="faq-entry__marker" aria-hidden="true"></span></summary>
+                            <div class="faq-entry__answer">{{ item.answer | markdownify }}</div>
+                        </details>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+
+            <!-- Final CTA: iPhone, iPad and Android -->
+            <section class="home-cta" id="android-beta" aria-labelledby="cta-title">
+                <div class="home-cta__panel">
+                    <img class="home-cta__icon" src="{{ site.app_icon | relative_url }}" alt="" width="72" height="72" loading="lazy">
+                    <h2 id="cta-title">Take your collection record shopping.</h2>
+                    <p>Download My Vinyl+ from the App Store or Google Play to track what you own, check duplicates fast,
+                        and enjoy your collection more.</p>
 
                     <div class="cta-buttons">
                         <a href="{{ site.appstore_link }}" class="appstore-badge large" target="_blank" rel="noopener">
@@ -302,55 +143,21 @@
                         </a>
                     </div>
 
-                    <div class="cta-guarantees">
-                        <div class="guarantee">
-                            <i class="fas fa-download" aria-hidden="true"></i>
-                            <span>Free to download</span>
-                        </div>
-                        <div class="guarantee">
-                            <i class="fas fa-tag" aria-hidden="true"></i>
-                            <span>One-time unlock available</span>
-                        </div>
-                        <div class="guarantee">
-                            <i class="fas fa-arrows-rotate" aria-hidden="true"></i>
-                            <span>Syncs with Discogs</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
+                    <ul class="home-cta__guarantees">
+                        <li><i class="fas fa-download" aria-hidden="true"></i>Free to download</li>
+                        <li><i class="fas fa-tag" aria-hidden="true"></i>One-time unlock available</li>
+                        <li><i class="fas fa-arrows-rotate" aria-hidden="true"></i>Syncs with Discogs</li>
+                    </ul>
 
-            <!-- FAQ Section -->
-            <section class="faq-section">
-                <div class="container">
-                    <div class="section-header">
-                        <span class="section-tag">FAQ</span>
-                        <h2 class="section-title">Common questions</h2>
-                    </div>
-
-                    <div class="faq-grid">
-                        <div class="faq-item">
-                            <h3>How does pricing work?</h3>
-                            <p>Free to download with core features included. Unlock everything with a one-time purchase
-                                or optional subscription. Prefer not to subscribe? A one-time unlock is available.</p>
-                        </div>
-                        <div class="faq-item">
-                            <h3>Does it sync with Discogs?</h3>
-                            <p>Yes. Connect your account and sync your entire collection in minutes. Changes sync both
-                                ways automatically.</p>
-                        </div>
-                        <div class="faq-item">
-                            <h3>Does it work offline?</h3>
-                            <p>Your entire collection is stored locally. Browse and search your records anywhere, even
-                                without internet.</p>
-                        </div>
-                        <div class="faq-item">
-                            <h3>What formats are supported?</h3>
-                            <p>Everything in the Discogs database — vinyl, CD, cassette, 8-track, and more.</p>
-                        </div>
-                    </div>
+                    <p class="home-cta__links">
+                        <a href="{{ '/changelog/' | relative_url }}">What's new in My Vinyl+</a>
+                        <a href="{{ '/changelog/android/' | relative_url }}">What’s new on Android</a>
+                    </p>
                 </div>
             </section>
         </main>
+
+        {% unless jekyll.environment == "production" %}{% if page.url == "/" %}{% include home-prototypes/switcher.html %}{% endif %}{% endunless %}
 
         {% include footer.html %}
 
@@ -399,44 +206,22 @@
         }
         </script>
 
-        <!-- Structured Data: FAQPage (homepage FAQ) -->
+        <!-- Structured Data: FAQPage (homepage FAQ, from _data/home_faq.yml) -->
         <script type="application/ld+json">
         {
             "@context": "https://schema.org",
             "@type": "FAQPage",
             "mainEntity": [
+                {%- for item in site.data.home_faq %}
                 {
                     "@type": "Question",
-                    "name": "How does pricing work?",
+                    "name": {{ item.question | jsonify }},
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Free to download with core features included. Unlock everything with a one-time purchase or optional subscription. Prefer not to subscribe? A one-time unlock is available."
+                        "text": {{ item.answer | markdownify | strip_html | strip_newlines | jsonify }}
                     }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Does it sync with Discogs?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes. Connect your account and sync your entire collection in minutes. Changes sync both ways automatically."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Does it work offline?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Your entire collection is stored locally. Browse and search your records anywhere, even without internet."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What formats are supported?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Everything in the Discogs database — vinyl, CD, cassette, 8-track, and more."
-                    }
-                }
+                }{% unless forloop.last %},{% endunless %}
+                {%- endfor %}
             ]
         }
         </script>

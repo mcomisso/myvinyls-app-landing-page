@@ -1,0 +1,53 @@
+{%- comment -%}
+PROTOTYPE ONLY. Four homepage directions, switchable with ?variant=a|b|c|d on /.
+Never rendered in production builds (jekyll.environment == "production").
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ '/assets/fonts/journal/fonts.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/home-prototypes.css' | relative_url }}">
+<template id="hp-variant-a">{% include home-prototypes/variant-a.html %}</template>
+<template id="hp-variant-b">{% include home-prototypes/variant-b.html %}</template>
+<template id="hp-variant-c">{% include home-prototypes/variant-c.html %}</template>
+<template id="hp-variant-d">{% include home-prototypes/variant-d.html %}</template>
+<nav class="hp-switcher" aria-label="Prototype variants">
+    <button type="button" data-hp-step="-1" aria-label="Previous variant">←</button>
+    <span class="hp-switcher__label" data-hp-label>Current</span>
+    <button type="button" data-hp-step="1" aria-label="Next variant">→</button>
+</nav>
+<script>
+(function () {
+  var variants = [
+    ["current", "Current (PR 13)"],
+    ["a", "A · Liner notes"],
+    ["b", "B · Listening room"],
+    ["c", "C · The crate"],
+    ["d", "D · Product chapters"]
+  ];
+  var params = new URLSearchParams(location.search);
+  var key = params.get("variant") || "current";
+  var index = variants.findIndex(function (v) { return v[0] === key; });
+  if (index < 0) { index = 0; key = "current"; }
+  var template = document.getElementById("hp-variant-" + key);
+  var main = document.getElementById("main-content");
+  if (template && main) {
+    main.replaceChildren(template.content.cloneNode(true));
+    document.documentElement.dataset.homeVariant = key;
+  }
+  document.querySelector("[data-hp-label]").textContent = variants[index][1];
+  var go = function (step) {
+    var next = variants[(index + step + variants.length) % variants.length][0];
+    var url = new URL(location.href);
+    if (next === "current") url.searchParams.delete("variant"); else url.searchParams.set("variant", next);
+    location.assign(url);
+  };
+  document.querySelectorAll("[data-hp-step]").forEach(function (button) {
+    button.addEventListener("click", function () { go(Number(button.dataset.hpStep)); });
+  });
+  document.addEventListener("keydown", function (event) {
+    var target = event.target;
+    if (target.closest && target.closest("input, textarea, select, [contenteditable], [role=tab], ul[tabindex]")) return;
+    if (event.key === "ArrowLeft") go(-1);
+    if (event.key === "ArrowRight") go(1);
+  });
+})();
+</script>
+<script src="{{ '/assets/js/home-prototypes.js' | relative_url }}" defer></script>
