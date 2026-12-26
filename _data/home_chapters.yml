@@ -1,0 +1,25 @@
+# Homepage feature chapters. The pinned screen on desktop follows the chapter in view.
+- id: shop
+  label: In the shop
+  title: Check your shelves.
+  body: Search your saved collection by artist or title, even offline in a basement record shop.
+  image: assets/screens/my-vinyls-collection-grid-view.webp
+  alt: Collection search above a grid of album covers.
+- id: identify
+  label: Pressings
+  title: Match the copy in hand.
+  body: Scan a barcode to find possible matches on Discogs. Check the label, year and sleeve photos before you add a record.
+  image: assets/screens/my-vinyls-release-detail-artwork.webp
+  alt: A 2009 double LP by Them Crooked Vultures with the DGC label and sleeve photos.
+- id: wantlist
+  label: Wantlist
+  title: Save the edition you want.
+  body: Looking for the gatefold with the booklet? Save that release to your Discogs wantlist for the next record fair.
+  image: assets/screens/my-vinyls-wantlist-album-view.webp
+  alt: Get To Heaven on the wantlist, with notes about the gatefold sleeve and booklet.
+- id: browse
+  label: At home
+  title: Pick the next record.
+  body: Browse by cover, open an old favourite and explore its sleeve photos before you pull it off the shelf.
+  image: assets/screens/my-vinyls-album-artwork-display.webp
+  alt: An album sleeve, vinyl disc and a row of release photos in My Vinyl+.

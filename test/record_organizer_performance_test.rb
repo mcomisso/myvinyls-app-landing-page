@@ -70,7 +70,7 @@ class RecordOrganizerPerformanceTest < Minitest::Test
   end
 
   def test_interactive_hero_avoids_persistent_expensive_compositor_effects
-    organizer_styles = STYLES[/\.record-organizer \{(?<body>.*?)\/\/ APP GALLERY SECTION/m, :body]
+    organizer_styles = STYLES[/\.record-organizer \{(?<body>.*?)\/\/ SECTION STYLES/m, :body]
     refute_nil organizer_styles
     refute_match(/will-change:/, organizer_styles)
     refute_match(/backdrop-filter:/, organizer_styles)

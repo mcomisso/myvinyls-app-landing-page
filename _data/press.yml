@@ -1,0 +1,14 @@
+- name: Hifimanie.cz
+  logo: hifimanie.svg
+  url: https://hifimanie.cz/2026/12/my-vinyl-katalogizuje-hudebnich-sbirky-a-ukaze-je-i-offline/
+  language: Czech
+  date: 2026-12-11
+  summary: "The reviewers tested offline browsing and record recognition on iPhone and Android."
+
+- name: iPhoneItalia
+  sponsored: true
+  logo: iphoneitalia.svg
+  url: https://www.iphoneitalia.com/850880/my-vinyl-trasforma-liphone-in-un-catalogo-di-vinili-e-molto-di-piu
+  language: Italian
+  date: 2026-12-16
+  summary: "A tour of Discogs sync, barcode scanning, 3D records, collection value and the iPhone Duo layout."

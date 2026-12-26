@@ -1,0 +1,8 @@
+<div class="store-badges">
+    <a href="{{ site.appstore_link }}" class="appstore-badge" data-goatcounter-click="store-home-{{ include.placement }}-ios" data-goatcounter-title="Home, {{ include.placement }}, iOS" target="_blank" rel="noopener">
+        <img src="{{ 'assets/appstore.png' | relative_url }}" alt="Download My Vinyl+ on the App Store" width="152" height="52"{% if include.lazy %} loading="lazy"{% endif %}>
+    </a>
+    <a href="{{ site.playstore_link }}" class="playstore-badge" data-goatcounter-click="store-home-{{ include.placement }}-android" data-goatcounter-title="Home, {{ include.placement }}, Android" target="_blank" rel="noopener" aria-label="Download My Vinyl+ for Android on Google Play">
+        <img src="{{ 'assets/playstore.png' | relative_url }}" alt="" width="177" height="52"{% if include.lazy %} loading="lazy"{% endif %}>
+    </a>
+</div>
